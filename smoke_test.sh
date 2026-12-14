@@ -141,7 +141,7 @@ stop_all
 echo "== Ч2 ЛР10" | tee -a "$LOG"
 if start Часть_2/Ч2_ЛР_10_Диденко/DateWebService 5090 && start Часть_2/Ч2_ЛР_10_Диденко/DateClientWeb 5100; then
     get "ЛР10: клиент — главная" http://localhost:5100/
-    post_form "ЛР10: клиент вызывает службу (255 → FF)" http://localhost:5100/Calc "Operand=255&NumBase=16" "FF"
+    post_form "ЛР10: клиент вызывает службу (255 → ff)" http://localhost:5100/Calc "Operand=255&NumBase=16" 'class="ok">ff<'
 fi
 stop_all
 
@@ -187,16 +187,16 @@ if start Проект/AutoRent 5200; then
     [ "$code" = "404" ] && ok "AutoRent: 404 для несуществующей машины" || bad "AutoRent: несуществующая машина — HTTP $code"
     post_form "AutoRent: оформление брони" "$B/Booking/Create?carId=5&start=$S&end=$E" \
         "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест+Тестович&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.ServiceIds=1&Form.AcceptTerms=true" "AR-"
-    code=$(grep -o 'AR-[A-Z0-9]\{6\}' "$TMP/body" | head -1)
-    [ -n "$code" ] && get "AutoRent: поиск брони $code" "$B/Booking/Lookup?code=$code&phone=%2B79990001122" "$code"
+    bcode=$(grep -o 'AR-[A-Z0-9]\{6\}' "$TMP/body" | head -1)
+    [ -n "$bcode" ] && get "AutoRent: поиск брони $bcode" "$B/Booking/Lookup?code=$bcode&phone=%2B79990001122" "$bcode"
     post_form "AutoRent: занятые даты не бронируются повторно" "$B/Booking/Create?carId=5&start=$S&end=$E" \
         "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Другой+Клиент+Тест&Form.Phone=%2B79990003344&Form.Email=other%40example.ru&Form.DriverLicense=7712345679&Form.AcceptTerms=true" "уже забронирован"
     rm -f "$TMP/jar"
     code=$(curl -s -o /dev/null -w "%{http_code}" $B/Admin)
     [ "$code" = "302" ] && ok "AutoRent: админка закрыта без входа" || bad "AutoRent: админка без входа — HTTP $code"
-    PASS=$(grep -o '"Password": *"[^"]*"' Проект/AutoRent/appsettings.json | sed 's/.*: *"//; s/"$//')
+    PASS=$(grep -o '"Password": *"[^"]*"' Проект/AutoRent/appsettings.Development.json | sed 's/.*: *"//; s/"$//')
     post_form "AutoRent: вход администратора" $B/Account/Login "Login=admin&Password=$PASS" "Сводка"
-    get "AutoRent: админ — бронирования" $B/Admin/Bookings "$code"
+    get "AutoRent: админ — бронирования" $B/Admin/Bookings "$bcode"
     get "AutoRent: админ — автопарк" $B/Admin/Cars
     get "AutoRent: админ — клиенты" $B/Admin/Clients
     get "AutoRent: админ — форма автомобиля" $B/Admin/CarEdit/5
