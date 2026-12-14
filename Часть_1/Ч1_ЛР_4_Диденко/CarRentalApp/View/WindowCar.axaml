@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarRentalApp.View.WindowCar"
+        Title="Автомобили" Width="780" Height="400">
+    <DockPanel Background="#FFD8D8D8">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#FFE4E0E0">
+            <Button x:Name="btnAdd" Margin="10,10,5,10" Content="Добавить" Click="btnAdd_Click" />
+            <Button x:Name="btnEdit" Margin="10,10,5,10" Content="Редактировать" Click="btnEdit_Click" />
+            <Button x:Name="btnDelete" Margin="10,10,5,10" Content="Удалить" Click="btnDelete_Click" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="8" HorizontalAlignment="Center" FontWeight="SemiBold"
+                   Text="Список автомобилей автопарка" />
+        <DataGrid x:Name="dgCar" Background="White" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="All" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Width="60" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Марка" Width="*" Binding="{Binding Brand}" />
+                <DataGridTextColumn Header="Модель" Width="*" Binding="{Binding ModelName}" />
+                <DataGridTextColumn Header="Класс" Width="*" Binding="{Binding Category}" />
+                <DataGridTextColumn Header="Дата выпуска" Width="*"
+                                    Binding="{Binding ReleaseDate, StringFormat='{}{0:dd.MM.yyyy}'}" />
+                <DataGridTextColumn Header="Цена/сутки, ₽" Width="*"
+                                    Binding="{Binding PricePerDay, StringFormat='{}{0:N0}'}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
