@@ -1,0 +1,208 @@
+#!/bin/bash
+# Проверка работы веб-приложений: каждое приложение запускается,
+# скрипт открывает его страницы и вызывает API, сверяя ответы с ожидаемыми.
+# Запуск:  bash smoke_test.sh   (после build_all.sh)
+# Результат — в smoke_log.txt; код выхода 0, если все проверки прошли.
+
+cd "$(dirname "$0")" || exit 1
+ROOT="$PWD"
+
+if ! command -v dotnet >/dev/null 2>&1; then
+    for d in "$HOME/.dotnet" "/usr/local/share/dotnet"; do
+        [ -x "$d/dotnet" ] && export PATH="$d:$PATH" && break
+    done
+fi
+
+LOG="$ROOT/smoke_log.txt"
+: > "$LOG"
+TMP="$(mktemp -d)"
+export ASPNETCORE_ENVIRONMENT=Development
+pass=0
+fail=0
+PIDS=()
+
+ok()  { echo "OK    $1" | tee -a "$LOG"; pass=$((pass + 1)); }
+bad() { echo "ОШИБКА $1" | tee -a "$LOG"; fail=$((fail + 1)); }
+
+# запуск приложения из его папки (чтобы нашлись wwwroot и App_Data)
+start() {   # папка порт
+    echo "--- запуск $1 на порту $2" >> "$LOG"
+    (cd "$ROOT/$1" && ASPNETCORE_URLS="http://localhost:$2" exec dotnet run --no-launch-profile >> "$LOG" 2>&1) &
+    PIDS+=($!)
+    for _ in $(seq 1 90); do
+        curl -s -o /dev/null "http://localhost:$2/" && return 0
+        sleep 1
+    done
+    bad "$1 не запустилось за 90 секунд"
+    return 1
+}
+
+stop_all() {
+    for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done
+    pkill -f "bin/Debug/net8.0/" 2>/dev/null
+    PIDS=()
+    sleep 1
+}
+trap 'stop_all; rm -rf "$TMP"' EXIT
+
+# GET: код 200 и (необязательно) нужный текст в ответе
+get() {   # описание адрес [ожидаемый_текст]
+    local code
+    code=$(curl -s -L -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/body" -w "%{http_code}" "$2")
+    if [ "$code" != "200" ]; then bad "$1 — HTTP $code ($2)"; return; fi
+    if [ -n "$3" ] && ! grep -q -- "$3" "$TMP/body"; then bad "$1 — нет «$3» в ответе"; return; fi
+    ok "$1"
+}
+
+# POST формы Razor с токеном защиты от подделки запросов
+post_form() {   # описание адрес_формы данные ожидаемый_текст
+    local token code
+    curl -s -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/form" "$2"
+    token=$(grep -o 'name="__RequestVerificationToken" type="hidden" value="[^"]*"' "$TMP/form" | head -1 | sed 's/.*value="//; s/"$//')
+    code=$(curl -s -L -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/body" -w "%{http_code}" \
+        --data-urlencode "__RequestVerificationToken=$token" --data "$3" "$2")
+    if [ "$code" != "200" ]; then bad "$1 — HTTP $code"; return; fi
+    if [ -n "$4" ] && ! grep -q -- "$4" "$TMP/body"; then bad "$1 — нет «$4» в ответе"; return; fi
+    ok "$1"
+}
+
+# POST без токена (API, SOAP)
+post() {   # описание адрес ожидаемый_текст [доп. параметры curl...]
+    local name="$1" url="$2" expect="$3" code
+    shift 3
+    code=$(curl -s -o "$TMP/body" -w "%{http_code}" "$@" "$url")
+    if [ "$code" != "200" ]; then bad "$name — HTTP $code"; return; fi
+    if [ -n "$expect" ] && ! grep -q -- "$expect" "$TMP/body"; then bad "$name — нет «$expect» в ответе"; return; fi
+    ok "$name"
+}
+
+soap() {   # описание адрес операция ожидаемый_текст
+    post "$1" "$2" "$4" -H "Content-Type: text/xml; charset=utf-8" \
+        -H "SOAPAction: \"http://tempuri.org/IDateService/$3\"" \
+        --data "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><$3 xmlns=\"http://tempuri.org/\" /></soap:Body></soap:Envelope>"
+}
+
+echo "Проверка запуска: $(date)" | tee -a "$LOG"
+
+echo "== Консольные приложения" | tee -a "$LOG"
+out=$(cd Часть_2/Ч2_ЛР_1_Диденко/QuadraticEquation && printf '1\n-3\n2\nn\n' | dotnet run 2>&1)
+echo "$out" >> "$LOG"
+echo "$out" | grep -q "x1 = 2" && echo "$out" | grep -q "x2 = 1" && ok "Ч2 ЛР1: x² − 3x + 2 = 0" || bad "Ч2 ЛР1: x² − 3x + 2 = 0"
+out=$(cd Часть_2/Ч2_ЛР_6_Диденко/XmlSchemaValidator && dotnet run 2>&1)
+echo "$out" >> "$LOG"
+[ -n "$out" ] && ! echo "$out" | grep -q "Unhandled exception" && ok "Ч2 ЛР6: проверка XML по DTD и XSD" || bad "Ч2 ЛР6: проверка XML по DTD и XSD"
+out=$(cd Часть_2/Ч2_ЛР_7_Диденко/XmlDomConsole && dotnet run 2>&1)
+echo "$out" >> "$LOG"
+[ -n "$out" ] && ! echo "$out" | grep -q "Unhandled exception" && ok "Ч2 ЛР7: обход XML DOM" || bad "Ч2 ЛР7: обход XML DOM"
+
+echo "== Ч2 ЛР3" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_3_Диденко/ServerVariablesApp 5030; then
+    get "ЛР3: главная" http://localhost:5030/
+    get "ЛР3: серверные переменные" http://localhost:5030/ServerVariables "REQUEST_METHOD"
+    get "ЛР3: окружение" http://localhost:5030/Environment
+    get "ЛР3: сырой вывод" http://localhost:5030/servervariables-raw "GET"
+fi
+stop_all
+
+echo "== Ч2 ЛР4" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_4_Диденко/PhoneValidationApp 5040; then
+    get "ЛР4: проверка телефона" http://localhost:5040/
+    get "ЛР4: серверные элементы" http://localhost:5040/Controls
+    get "ЛР4: jQuery Validation" http://localhost:5040/lib/jquery-validation/dist/jquery.validate.min.js
+fi
+stop_all
+
+echo "== Ч2 ЛР5" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_5_Диденко/ExamDataApp 5050; then
+    get "ЛР5: таблица (GridView)" http://localhost:5050/ "<table"
+    get "ЛР5: сортировка и страница 2" "http://localhost:5050/?Sort=Id&Desc=true&p=2"
+    get "ЛР5: карточки (DataList)" http://localhost:5050/DataList
+fi
+stop_all
+
+echo "== Ч2 ЛР8" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_8_Диденко/XsltDemo 5080; then
+    get "ЛР8: XML со ссылкой на XSL" http://localhost:5080/gradeReport.xml "xml-stylesheet"
+    get "ЛР8: преобразование на сервере" http://localhost:5080/server-transform "<table"
+    get "ЛР8: страница с JavaScript" http://localhost:5080/transform_js.html
+fi
+stop_all
+
+echo "== Ч2 ЛР9" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_9_Диденко/DateWebService 5090; then
+    get "ЛР9: тестовая страница" http://localhost:5090/
+    get "ЛР9: WSDL DateService" "http://localhost:5090/DateService.asmx?wsdl" "GetDayOfYear"
+    get "ЛР9: WSDL CalcService" "http://localhost:5090/CalcService.asmx?wsdl" "definitions"
+    soap "ЛР9: SOAP GetDayOfMonth" http://localhost:5090/DateService.asmx GetDayOfMonth "GetDayOfMonthResult>$(date +%-d)<"
+    soap "ЛР9: SOAP GetDayOfWeek" http://localhost:5090/DateService.asmx GetDayOfWeek "$(LC_ALL=C date +%A)"
+fi
+stop_all
+
+echo "== Ч2 ЛР10" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_10_Диденко/DateWebService 5090 && start Часть_2/Ч2_ЛР_10_Диденко/DateClientWeb 5100; then
+    get "ЛР10: клиент — главная" http://localhost:5100/
+    post_form "ЛР10: клиент вызывает службу (255 → FF)" http://localhost:5100/Calc "Operand=255&NumBase=16" "FF"
+fi
+stop_all
+
+echo "== Ч2 ЛР11" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_11_Диденко/RssApp 5110; then
+    get "ЛР11: RSS из страниц сайта" http://localhost:5110/rss.xml "<item>"
+    get "ЛР11: RSS из файла" http://localhost:5110/rss-from-file.xml "<item>"
+    get "ЛР11: RSS-ридер" http://localhost:5110/Reader
+fi
+stop_all
+
+echo "== Ч2 ЛР12" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_12_Диденко/AjaxApp 5120; then
+    get "ЛР12: подсказки" http://localhost:5120/
+    get "ЛР12: AJAX-подсказка" "http://localhost:5120/api/hint?q=%D0%A2" ""
+    get "ЛР12: AJAX-калькулятор 2+3" "http://localhost:5120/api/calc?a=2&b=3&op=add" "5"
+    get "ЛР12: деление на ноль" "http://localhost:5120/api/calc?a=1&b=0&op=div" ""
+fi
+stop_all
+
+echo "== Ч2 ЛР13" | tee -a "$LOG"
+if start Часть_2/Ч2_ЛР_13_Диденко/AjaxXmlApp 5130; then
+    get "ЛР13: страница" http://localhost:5130/
+    post "ЛР13: ответ в XML (6×7)" http://localhost:5130/api/calc.xml "<value>42</value>" --data "a=6&b=7&op=mul"
+    get "ЛР13: история в XML" http://localhost:5130/api/history.xml "42"
+    post "ЛР13: ответ в JSON" http://localhost:5130/api/calc.json '"ok":true' --data "a=6&b=7&op=mul"
+fi
+stop_all
+
+echo "== Проект AutoRent" | tee -a "$LOG"
+rm -f Проект/AutoRent/App_Data/autorent.db*
+plus() { date -v+"$1"d +%Y-%m-%d 2>/dev/null || date -d "+$1 days" +%Y-%m-%d; }
+S=$(plus 30); E=$(plus 33)
+if start Проект/AutoRent 5200; then
+    B=http://localhost:5200
+    get "AutoRent: главная" $B/ "AutoRent"
+    get "AutoRent: каталог" $B/Cars
+    get "AutoRent: фильтр по датам" "$B/Cars?Start=$S&End=$E&Sort=price"
+    get "AutoRent: карточка автомобиля" "$B/Cars/Details/5?start=$S&end=$E"
+    get "AutoRent: расчёт цены (AJAX)" "$B/Cars/Quote?id=5&start=$S&end=$E&services=1" "total"
+    get "AutoRent: условия аренды" $B/Home/Terms
+    code=$(curl -s -o /dev/null -w "%{http_code}" $B/Cars/Details/999)
+    [ "$code" = "404" ] && ok "AutoRent: 404 для несуществующей машины" || bad "AutoRent: несуществующая машина — HTTP $code"
+    post_form "AutoRent: оформление брони" "$B/Booking/Create?carId=5&start=$S&end=$E" \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест+Тестович&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.ServiceIds=1&Form.AcceptTerms=true" "AR-"
+    code=$(grep -o 'AR-[A-Z0-9]\{6\}' "$TMP/body" | head -1)
+    [ -n "$code" ] && get "AutoRent: поиск брони $code" "$B/Booking/Lookup?code=$code&phone=%2B79990001122" "$code"
+    post_form "AutoRent: занятые даты не бронируются повторно" "$B/Booking/Create?carId=5&start=$S&end=$E" \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Другой+Клиент+Тест&Form.Phone=%2B79990003344&Form.Email=other%40example.ru&Form.DriverLicense=7712345679&Form.AcceptTerms=true" "уже забронирован"
+    rm -f "$TMP/jar"
+    code=$(curl -s -o /dev/null -w "%{http_code}" $B/Admin)
+    [ "$code" = "302" ] && ok "AutoRent: админка закрыта без входа" || bad "AutoRent: админка без входа — HTTP $code"
+    PASS=$(grep -o '"Password": *"[^"]*"' Проект/AutoRent/appsettings.json | sed 's/.*: *"//; s/"$//')
+    post_form "AutoRent: вход администратора" $B/Account/Login "Login=admin&Password=$PASS" "Сводка"
+    get "AutoRent: админ — бронирования" $B/Admin/Bookings "$code"
+    get "AutoRent: админ — автопарк" $B/Admin/Cars
+    get "AutoRent: админ — клиенты" $B/Admin/Clients
+    get "AutoRent: админ — форма автомобиля" $B/Admin/CarEdit/5
+fi
+stop_all
+
+echo "" | tee -a "$LOG"
+echo "Проверок пройдено: $pass, с ошибками: $fail" | tee -a "$LOG"
+[ $fail -eq 0 ]

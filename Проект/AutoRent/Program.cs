@@ -4,6 +4,8 @@
 // Выполнил: Диденко Александр Дмитриевич, группа 241-363
 
 using System.Globalization;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 using AutoRent.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
@@ -11,6 +13,10 @@ using Microsoft.AspNetCore.Localization;
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC: необязательные строковые поля моделей не считаются обязательными автоматически
+// русский текст в HTML выводится как есть, а не кодами &#x...;
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
+    o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+
 builder.Services.AddControllersWithViews(options =>
 {
     options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;

@@ -18,17 +18,22 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Сборка всех проектов и модульные тесты
         run: bash build_all.sh
+      - name: Запуск веб-приложений и проверка страниц
+        run: bash smoke_test.sh
       - name: Итог в сводку
         if: always()
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           grep -E "^(OK|ОШИБКА)|Собрано|Passed!|Failed!|error" build_log.txt >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E "^(OK|ОШИБКА)|Проверок" smoke_log.txt >> "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: build-log
-          path: build_log.txt
+          name: logs
+          path: |
+            build_log.txt
+            smoke_log.txt
 
   screenshots:
     name: Снимки экрана AutoRent

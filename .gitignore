@@ -16,5 +16,6 @@ App_Data/
 # служебные файлы
 .DS_Store
 build_log.txt
+smoke_log.txt
 test_out.tmp
 Проект/Скриншоты/screenshots_log.txt
