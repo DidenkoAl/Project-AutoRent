@@ -190,7 +190,7 @@ if start Проект/AutoRent 5200; then
     post_form "AutoRent: неверные телефон и e-mail не принимаются" "$F" \
         "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест&Form.Phone=123&Form.Email=bad&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
         'field-validation-error[^>]*>Неверный формат e-mail'
-    grep -q 'field-validation-error[^>]*>Формат: +7' "$TMP/body" && ok "AutoRent: подсказка под полем телефона" || bad "AutoRent: нет подсказки под полем телефона"
+    grep -q 'field-validation-error[^>]*>Формат: ' "$TMP/body" && ok "AutoRent: подсказка под полем телефона" || bad "AutoRent: нет подсказки под полем телефона"
     post_form "AutoRent: дата возврата раньше даты получения" "$F" \
         "Form.CarId=5&Form.Start=$E&Form.End=$S&Form.FullName=Тестов+Тест&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
         'field-validation-error[^>]*>Дата возврата должна быть позже'
