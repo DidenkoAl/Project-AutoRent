@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ЛР 9. Веб-служба ASP.NET</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <header>
+        <div class="brand">ЛР 9. Веб-служба ASP.NET</div>
+        <nav>
+            <a asp-page="/Index">Тестовая страница службы</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>Лабораторная работа 9 (часть 2) · Диденко Александр Дмитриевич, группа 241-363</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

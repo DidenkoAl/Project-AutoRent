@@ -1,0 +1,49 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Дата через прокси";
+}
+<h1>Вызов веб-службы через прокси-сборку</h1>
+<p class="muted">Метод службы выбирается переключателем (RadioButton) или списком (ListBox).
+   Вызов выполняет класс <code>DateServiceClient</code> из сборки <code>DateServiceProxy.dll</code>,
+   служба: <span class="mono">@Model.ServiceUrl</span></p>
+
+<form method="post">
+    <fieldset style="border:1px solid #d0d6de;border-radius:6px;padding:10px 16px">
+        <legend>Метод веб-службы (RadioButton)</legend>
+        @foreach (var m in IndexModel.Methods)
+        {
+            <label style="display:block;margin:6px 0">
+                <input type="radio" name="Method" value="@m.Key" checked="@(Model.Method == m.Key)" />
+                @m.Value <span class="mono muted">(@m.Key)</span>
+            </label>
+        }
+    </fieldset>
+    <div class="form-row">
+        <button type="submit">Вызвать</button>
+    </div>
+</form>
+
+<form method="post">
+    <div class="form-row">
+        <label for="lb">Или выберите метод в списке (ListBox) и нажмите «Вызвать»</label>
+        <select id="lb" name="Method" size="3" style="min-width:320px">
+            @foreach (var m in IndexModel.Methods)
+            {
+                <option value="@m.Key" selected="@(Model.Method == m.Key)">@m.Value</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Вызвать</button>
+</form>
+
+@if (Model.Answer != null)
+{
+    <h2>Результат</h2>
+    <div class="ok">@(IndexModel.Methods[Model.Method!]): <b>@Model.Answer</b></div>
+}
+@if (Model.Error != null)
+{
+    <h2>Ошибка</h2>
+    <div class="err">@Model.Error</div>
+}

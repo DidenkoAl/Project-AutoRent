@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Прокси-сборка (библиотека классов) для обращения к веб-службе DateService -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>DateServiceProxy</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- клиентская часть WCF для .NET: то же, что генерирует «Add Service Reference» / dotnet-svcutil -->
+    <PackageReference Include="System.ServiceModel.Http" Version="8.*" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="8.*" />
+  </ItemGroup>
+
+</Project>
