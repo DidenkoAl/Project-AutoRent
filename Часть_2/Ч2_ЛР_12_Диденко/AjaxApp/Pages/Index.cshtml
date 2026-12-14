@@ -1,0 +1,21 @@
+@page
+@{
+    ViewData["Title"] = "Подсказки";
+}
+<h1>Подсказки при вводе (пример из методички)</h1>
+<p class="muted">Введите начало названия автомобильной марки — список вариантов приходит с сервера
+   при каждом нажатии клавиши (событие <code>onkeyup</code>), страница не перезагружается.</p>
+
+<form onsubmit="return false;">
+    <div class="form-row">
+        <label for="txt1">Марка автомобиля</label>
+        <input type="text" id="txt1" onkeyup="showHint(this.value)" autocomplete="off" placeholder="например, To" />
+    </div>
+</form>
+<p>Suggestions: <span id="txtHint" style="font-weight:600"></span></p>
+
+<p><a asp-page="/Calc">Перейти к AJAX-калькулятору →</a></p>
+
+@section Scripts {
+    <script src="~/js/chint.js"></script>
+}

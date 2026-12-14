@@ -1,0 +1,35 @@
+@page
+@{
+    ViewData["Title"] = "AJAX-калькулятор";
+}
+<h1>Калькулятор с асинхронной передачей данных</h1>
+<p class="muted">Контрольное задание: калькулятор для четырёх арифметических операций, в котором данные
+   передаются между браузером и сервером с помощью AJAX (XMLHttpRequest). Вычисление выполняется на сервере.</p>
+
+<form onsubmit="return false;">
+    <div class="form-row">
+        <label for="a">Первое число</label>
+        <input type="text" id="a" value="12.5" />
+    </div>
+    <div class="form-row">
+        <label for="b">Второе число</label>
+        <input type="text" id="b" value="4" />
+    </div>
+    <div class="form-row">
+        <button type="button" onclick="calculate('add')">+</button>
+        <button type="button" onclick="calculate('sub')">−</button>
+        <button type="button" onclick="calculate('mul')">×</button>
+        <button type="button" onclick="calculate('div')">÷</button>
+    </div>
+</form>
+
+<div id="result" class="warn">Выберите операцию</div>
+
+<h2>Журнал запросов</h2>
+<ul id="log" class="mono"></ul>
+<p class="muted">Страница загружена: @DateTime.Now.ToString("HH:mm:ss") — время не меняется при вычислениях,
+   значит, страница не перезагружалась.</p>
+
+@section Scripts {
+    <script src="~/js/calc.js"></script>
+}
