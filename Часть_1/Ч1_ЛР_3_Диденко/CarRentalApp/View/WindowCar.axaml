@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarRentalApp.View.WindowCar"
+        Title="Автомобили" Width="760" Height="360">
+    <!-- DataGrid — аналог ListView + GridView из WPF: список с несколькими столбцами -->
+    <DockPanel Background="#FFD8D8D8">
+        <TextBlock DockPanel.Dock="Top" Margin="8" HorizontalAlignment="Center" FontWeight="SemiBold"
+                   Text="Список автомобилей автопарка" />
+        <DataGrid x:Name="dgCar" Background="White" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <!-- привязка столбцов к свойствам класса CarDpo (DisplayMemberBinding в WPF) -->
+                <DataGridTextColumn Header="Код" Width="60" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Марка" Width="*" Binding="{Binding Brand}" />
+                <DataGridTextColumn Header="Модель" Width="*" Binding="{Binding ModelName}" />
+                <DataGridTextColumn Header="Класс" Width="*" Binding="{Binding Category}" />
+                <DataGridTextColumn Header="Дата выпуска" Width="*"
+                                    Binding="{Binding ReleaseDate, StringFormat='{}{0:dd.MM.yyyy}'}" />
+                <DataGridTextColumn Header="Цена/сутки, ₽" Width="*"
+                                    Binding="{Binding PricePerDay, StringFormat='{}{0:N0}'}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

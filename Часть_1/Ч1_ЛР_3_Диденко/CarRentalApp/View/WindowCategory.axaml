@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarRentalApp.View.WindowCategory"
+        Title="Классы автомобилей" Width="420" Height="360">
+    <DockPanel Background="#FFD8D8D8">
+        <!-- кнопки обработки данных в горизонтальном контейнере -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#FFE4E0E0">
+            <Button x:Name="btnAdd" Margin="10,10,5,10" Content="Добавить" Click="btnAdd_Click" />
+            <Button x:Name="btnEdit" Margin="10,10,5,10" Content="Редактировать" Click="btnEdit_Click" />
+            <Button x:Name="btnDelete" Margin="10,10,5,10" Content="Удалить" Click="btnDelete_Click" />
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="8" HorizontalAlignment="Center" FontWeight="SemiBold"
+                   Text="Список классов автомобилей" />
+        <DataGrid x:Name="dgCategory" Background="#FFD3CDCD" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="All" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Width="60" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Наименование класса" Width="*" Binding="{Binding NameCategory}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
