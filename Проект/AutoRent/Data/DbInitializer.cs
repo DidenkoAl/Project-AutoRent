@@ -184,13 +184,15 @@ CREATE INDEX IF NOT EXISTS IX_Cars_Category ON Cars (CategoryId);
                 decimal basePrice = b.Price * b.Days;
                 decimal discount = AutoRent.Services.PriceCalculator.GetDiscountPercent(b.Days);
                 decimal total = basePrice - Math.Round(basePrice * discount / 100m, 0);
+                // заявка оформлена раньше начала аренды и не позже, чем сегодня
+                DateTime created = now.AddDays(Math.Min(b.From - 3, -1)).AddHours(-2 * b.Car % 9);
                 Exec(@"INSERT INTO Bookings (Code, CarId, ClientId, StartDate, EndDate, Days, BasePrice, DiscountPercent,
                                              ServicesPrice, TotalPrice, Status, Comment, CreatedAt)
                        VALUES ($code, $car, $client, $start, $end, $days, $base, $disc, 0, $total, $status, '', $created);",
                     ("$code", b.Code), ("$car", b.Car), ("$client", b.Client),
                     ("$start", Db.Iso(today.AddDays(b.From))), ("$end", Db.Iso(today.AddDays(b.From + b.Days))),
                     ("$days", b.Days), ("$base", (double)basePrice), ("$disc", (double)discount),
-                    ("$total", (double)total), ("$status", b.Status), ("$created", Db.IsoTime(now.AddDays(b.From - 3))));
+                    ("$total", (double)total), ("$status", b.Status), ("$created", Db.IsoTime(created)));
             }
             tx.Commit();
         }
