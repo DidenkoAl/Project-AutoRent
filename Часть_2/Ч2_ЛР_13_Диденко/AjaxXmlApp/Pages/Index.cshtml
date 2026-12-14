@@ -1,0 +1,33 @@
+@page
+@{
+    ViewData["Title"] = "Калькулятор (XML)";
+}
+<h1>AJAX-калькулятор: POST-запрос и XML-ответ</h1>
+<p class="muted">Контрольное задание: калькулятор для четырёх арифметических операций с асинхронной
+   передачей данных между браузером и сервером. Ответ сервера — XML, разбирается через <code>responseXML</code>.</p>
+
+<form onsubmit="return false;">
+    <div class="form-row"><label for="a">Первое число</label><input type="text" id="a" value="100" /></div>
+    <div class="form-row"><label for="b">Второе число</label><input type="text" id="b" value="8" /></div>
+    <div class="form-row">
+        <button type="button" onclick="calculate('add')">+</button>
+        <button type="button" onclick="calculate('sub')">−</button>
+        <button type="button" onclick="calculate('mul')">×</button>
+        <button type="button" onclick="calculate('div')">÷</button>
+    </div>
+</form>
+
+<div id="result" class="warn">Выберите операцию</div>
+
+<h2>Ответ сервера (XML)</h2>
+<pre id="rawXml" class="mono" style="background:#f5f5f5;padding:10px;white-space:pre-wrap">—</pre>
+
+<h2>История вычислений (с сервера, XML)</h2>
+<table>
+    <thead><tr><th>Время</th><th>a</th><th>Операция</th><th>b</th><th>Результат</th></tr></thead>
+    <tbody id="history"></tbody>
+</table>
+
+@section Scripts {
+    <script src="~/js/calcxml.js"></script>
+}
