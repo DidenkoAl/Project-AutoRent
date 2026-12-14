@@ -12,11 +12,11 @@ using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// MVC: необязательные строковые поля моделей не считаются обязательными автоматически
 // русский текст в HTML выводится как есть, а не кодами &#x...;
 builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
     o.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 
+// MVC: необязательные строковые поля моделей не считаются обязательными автоматически
 builder.Services.AddControllersWithViews(options =>
 {
     options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
