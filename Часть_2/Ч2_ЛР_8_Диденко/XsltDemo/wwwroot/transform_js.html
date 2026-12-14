@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР 8. XSLT-преобразование средствами JavaScript</title>
+    <style>
+        .warn { background: #fff4d6; border: 1px solid #e0c060; padding: 8px 12px; font-family: Arial, sans-serif; }
+    </style>
+    <script>
+        // Загрузка XML/XSL файла. ActiveXObject из методички работал только в IE,
+        // поэтому используется XMLHttpRequest (responseXML).
+        function loadXMLDoc(fname) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("GET", fname, false);
+            xhttp.send();
+            return xhttp.responseXML;
+        }
+
+        function displayResult() {
+            var target = document.getElementById("example");
+
+            if (typeof XSLTProcessor !== "undefined") {
+                // Браузер поддерживает XSLT: преобразование выполняется на клиенте
+                var xml = loadXMLDoc("gradeReport.xml");
+                var xsl = loadXMLDoc("gradeReport.xsl");
+                var xsltProcessor = new XSLTProcessor();
+                xsltProcessor.importStylesheet(xsl);
+                var resultDocument = xsltProcessor.transformToFragment(xml, document);
+                target.appendChild(resultDocument);
+                return;
+            }
+
+            // Новые версии Chrome убрали XSLTProcessor (chromestatus.com/feature/4709671889534976).
+            // В этом случае тот же XSL применяется на сервере, а результат подгружается запросом.
+            var note = document.createElement("p");
+            note.className = "warn";
+            note.textContent = "Этот браузер больше не поддерживает XSLTProcessor. " +
+                "Результат ниже получен с сервера (/server-transform) тем же файлом gradeReport.xsl.";
+            target.appendChild(note);
+
+            var xhttp = new XMLHttpRequest();
+            xhttp.open("GET", "/server-transform", false);
+            xhttp.send();
+            var holder = document.createElement("div");
+            holder.innerHTML = xhttp.responseText;
+            target.appendChild(holder);
+        }
+    </script>
+</head>
+<body id="example" onload="displayResult()">
+</body>
+</html>
