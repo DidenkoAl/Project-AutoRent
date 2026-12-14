@@ -57,6 +57,8 @@ if ! curl -s -o /dev/null "$BASE/"; then
 fi
 
 PROFILE="$(mktemp -d)"
+# русская локаль браузера: даты в полях ввода в формате ДД.ММ.ГГГГ
+export LANG=ru_RU.UTF-8 LANGUAGE=ru_RU:ru
 # дата через N дней (macOS: date -v, Linux: date -d)
 plus() { date -v+"$1"d +%Y-%m-%d 2>/dev/null || date -d "+$1 days" +%Y-%m-%d; }
 S1=$(plus 2)
@@ -64,7 +66,7 @@ E1=$(plus 9)
 E2=$(plus 5)
 
 shot() {   # имя  высота  адрес
-    "$CHROME" --headless=new --disable-gpu ${CI:+--no-sandbox} --hide-scrollbars --no-first-run --no-default-browser-check \
+    "$CHROME" --headless=new --disable-gpu ${CI:+--no-sandbox} --lang=ru-RU --accept-lang=ru-RU,ru --hide-scrollbars --no-first-run --no-default-browser-check \
         --user-data-dir="$PROFILE" --window-size=1440,"$2" --virtual-time-budget=4000 \
         --screenshot="$OUT/$1.png" "$BASE$3" >> "$LOG" 2>&1
     echo "  $1.png" | tee -a "$LOG"
