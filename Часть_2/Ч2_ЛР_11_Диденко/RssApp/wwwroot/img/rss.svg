@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20" viewBox="0 0 80 20">
+  <rect width="80" height="20" rx="3" fill="#f26522"/>
+  <circle cx="7" cy="14" r="2" fill="#fff"/>
+  <path d="M5 8a7 7 0 0 1 7 7" stroke="#fff" stroke-width="2" fill="none"/>
+  <path d="M5 4a11 11 0 0 1 11 11" stroke="#fff" stroke-width="2" fill="none"/>
+  <text x="22" y="14.5" font-family="Arial" font-size="11" font-weight="bold" fill="#fff">RSS 2.0</text>
+</svg>

@@ -1,0 +1,35 @@
+@page
+@model ReaderModel
+@{
+    ViewData["Title"] = "RSS-ридер";
+}
+<h1>RSS-ридер</h1>
+<form method="get">
+    <div class="form-row">
+        <label for="url">Адрес RSS-потока</label>
+        <input type="text" id="url" name="url" value="@Model.Url" style="min-width:520px" />
+        <button type="submit">Читать</button>
+    </div>
+    <p class="muted">Быстрый выбор:
+        <a href="?url=@Uri.EscapeDataString(Model.LocalFeed("/rss.xml"))">/rss.xml</a> ·
+        <a href="?url=@Uri.EscapeDataString(Model.LocalFeed("/rss-from-file.xml"))">/rss-from-file.xml</a> ·
+        <a href="?url=@Uri.EscapeDataString("https://habr.com/ru/rss/articles/")">Хабр</a></p>
+</form>
+
+@if (Model.Error != null)
+{
+    <div class="err">@Model.Error</div>
+}
+@if (Model.Feed != null)
+{
+    <h2>@Model.Feed.Title</h2>
+    <p>@Model.Feed.Description <span class="muted">· <a href="@Model.Feed.Link">@Model.Feed.Link</a></span></p>
+    @foreach (var item in Model.Feed.Items)
+    {
+        <div style="border-bottom:1px solid #e3e7ec;padding:10px 0">
+            <a href="@item.Link" style="font-weight:600;font-size:16px">@item.Title</a>
+            <div class="muted" style="font-size:13px">@item.PubDate</div>
+            <div>@item.Description</div>
+        </div>
+    }
+}

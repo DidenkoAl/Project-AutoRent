@@ -1,0 +1,31 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "RSS-источник";
+}
+@section Head {
+    <link rel="alternate" type="application/rss+xml" title="Учебный сайт Диденко А. Д." href="/rss.xml" />
+}
+<h1>RSS-источник учебного сайта</h1>
+<p>Сценарий собирает описание страниц сайта и формирует документ RSS 2.0.
+   Кнопка-ссылка на поток (п. 5 «Публикация RSS файла» в методичке):
+   <a href="/rss.xml"><img src="~/img/rss.svg" width="80" height="20" alt="RSS" style="vertical-align:middle" /></a></p>
+
+<table>
+    <tr><th>Поток</th><th>Источник данных</th></tr>
+    <tr><td><a href="/rss.xml">/rss.xml</a></td><td>файлы <code>wwwroot/site/*.html</code>: заголовок, meta description, дата изменения</td></tr>
+    <tr><td><a href="/rss-from-file.xml">/rss-from-file.xml</a></td><td>текстовый файл <code>pages.txt</code></td></tr>
+    <tr><td><a href="/rss/demo.rss">/rss/demo.rss</a></td><td>файл, сохранённый при запуске приложения</td></tr>
+</table>
+
+<h2>Страницы сайта</h2>
+<ul>
+    @foreach (var p in Model.Pages)
+    {
+        <li><a href="@p.Link">@p.Title</a> — @p.Description <span class="muted">(@p.PubDate.ToString("dd.MM.yyyy HH:mm"))</span></li>
+    }
+</ul>
+
+<h2>Сформированный документ</h2>
+<pre class="mono" style="background:#f5f5f5;padding:10px;white-space:pre-wrap">@Model.RssText</pre>
+<p class="muted">Документ можно проверить валидатором, например https://validator.w3.org/feed/ (для этого сайт должен быть доступен из интернета).</p>
