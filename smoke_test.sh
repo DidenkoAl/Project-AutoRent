@@ -54,13 +54,14 @@ get() {   # описание адрес [ожидаемый_текст]
     ok "$1"
 }
 
-# POST формы Razor с токеном защиты от подделки запросов
-post_form() {   # описание адрес_формы данные ожидаемый_текст
-    local token code
+# POST формы Razor с токеном защиты от подделки запросов.
+# Токен берётся со страницы формы; пятый параметр — другой адрес отправки (если форма ведёт не туда же).
+post_form() {   # описание адрес_формы данные ожидаемый_текст [адрес_отправки]
+    local token code target="${5:-$2}"
     curl -s -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/form" "$2"
     token=$(grep -o 'name="__RequestVerificationToken" type="hidden" value="[^"]*"' "$TMP/form" | head -1 | sed 's/.*value="//; s/"$//')
     code=$(curl -s -L -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/body" -w "%{http_code}" \
-        --data-urlencode "__RequestVerificationToken=$token" --data "$3" "$2")
+        --data-urlencode "__RequestVerificationToken=$token" --data "$3" "$target")
     if [ "$code" != "200" ]; then bad "$1 — HTTP $code"; return; fi
     if [ -n "$4" ] && ! grep -q -- "$4" "$TMP/body"; then bad "$1 — нет «$4» в ответе"; return; fi
     ok "$1"
@@ -185,18 +186,34 @@ if start Проект/AutoRent 5200; then
     get "AutoRent: условия аренды" $B/Home/Terms
     code=$(curl -s -o /dev/null -w "%{http_code}" $B/Cars/Details/999)
     [ "$code" = "404" ] && ok "AutoRent: 404 для несуществующей машины" || bad "AutoRent: несуществующая машина — HTTP $code"
-    post_form "AutoRent: оформление брони" "$B/Booking/Create?carId=5&start=$S&end=$E" \
+    F="$B/Booking/Create?carId=5&start=$S&end=$E"
+    post_form "AutoRent: неверные телефон и e-mail не принимаются" "$F" \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест&Form.Phone=123&Form.Email=bad&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
+        'field-validation-error[^>]*>Неверный формат e-mail'
+    grep -q 'field-validation-error[^>]*>Формат: +7' "$TMP/body" && ok "AutoRent: подсказка под полем телефона" || bad "AutoRent: нет подсказки под полем телефона"
+    post_form "AutoRent: дата возврата раньше даты получения" "$F" \
+        "Form.CarId=5&Form.Start=$E&Form.End=$S&Form.FullName=Тестов+Тест&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
+        'field-validation-error[^>]*>Дата возврата должна быть позже'
+    post_form "AutoRent: оформление брони" "$F" \
         "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест+Тестович&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.ServiceIds=1&Form.AcceptTerms=true" "AR-"
     bcode=$(grep -o 'AR-[A-Z0-9]\{6\}' "$TMP/body" | head -1)
+    # Post/Redirect/Get: после отправки формы браузер оказывается на странице подтверждения
+    grep -q "Бронирование оформлено" "$TMP/body" && ok "AutoRent: после брони — переход на подтверждение (PRG)" || bad "AutoRent: нет перехода на подтверждение"
     [ -n "$bcode" ] && get "AutoRent: поиск брони $bcode" "$B/Booking/Lookup?code=$bcode&phone=%2B79990001122" "$bcode"
-    post_form "AutoRent: занятые даты не бронируются повторно" "$B/Booking/Create?carId=5&start=$S&end=$E" \
+    get "AutoRent: расчёт показывает, что даты заняты" "$B/Cars/Quote?id=5&start=$S&end=$E" '"available":false'
+    post_form "AutoRent: занятые даты не бронируются повторно" "$F" \
         "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Другой+Клиент+Тест&Form.Phone=%2B79990003344&Form.Email=other%40example.ru&Form.DriverLicense=7712345679&Form.AcceptTerms=true" "уже забронирован"
+    post_form "AutoRent: отмена брони клиентом" "$B/Booking/Lookup?code=$bcode&phone=%2B79990001122" \
+        "code=$bcode&phone=%2B79990001122" "Отменена" "$B/Booking/Cancel"
+    get "AutoRent: после отмены автомобиль снова свободен" "$B/Cars/Quote?id=5&start=$S&end=$E" '"available":true'
+    get "AutoRent: SQL-инъекция в поиске безвредна" "$B/Cars?Search=%27%20OR%201%3D1%20--" "Найдено: 0"
     rm -f "$TMP/jar"
     code=$(curl -s -o /dev/null -w "%{http_code}" $B/Admin)
     [ "$code" = "302" ] && ok "AutoRent: админка закрыта без входа" || bad "AutoRent: админка без входа — HTTP $code"
     PASS=$(grep -o '"Password": *"[^"]*"' Проект/AutoRent/appsettings.Development.json | sed 's/.*: *"//; s/"$//')
     post_form "AutoRent: вход администратора" $B/Account/Login "Login=admin&Password=$PASS" "Сводка"
     get "AutoRent: админ — бронирования" $B/Admin/Bookings "$bcode"
+    post_form "AutoRent: класс с автомобилями не удаляется" $B/Admin/Cars "id=1" "Нельзя удалить класс" $B/Admin/CategoryDelete
     get "AutoRent: админ — автопарк" $B/Admin/Cars
     get "AutoRent: админ — клиенты" $B/Admin/Clients
     get "AutoRent: админ — форма автомобиля" $B/Admin/CarEdit/5
