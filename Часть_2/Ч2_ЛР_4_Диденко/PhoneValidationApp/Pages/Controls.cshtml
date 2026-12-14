@@ -1,0 +1,75 @@
+@page
+@model ControlsModel
+@{
+    ViewData["Title"] = "Элементы управления";
+}
+<h1>Серверные элементы управления</h1>
+<p class="muted">Соответствие элементов Web Forms и тег-хелперов ASP.NET Core на примере формы заказа такси.</p>
+
+<table>
+    <tr><th>Web Forms</th><th>ASP.NET Core (Razor Pages)</th></tr>
+    <tr><td class="mono">&lt;asp:Label&gt;</td><td class="mono">&lt;label asp-for&gt;, вывод @@Model.Свойство</td></tr>
+    <tr><td class="mono">&lt;asp:TextBox&gt;</td><td class="mono">&lt;input asp-for&gt;, &lt;textarea asp-for&gt;</td></tr>
+    <tr><td class="mono">&lt;asp:DropDownList&gt;</td><td class="mono">&lt;select asp-for asp-items&gt;</td></tr>
+    <tr><td class="mono">&lt;asp:CheckBox&gt;</td><td class="mono">&lt;input asp-for&gt; для bool</td></tr>
+    <tr><td class="mono">&lt;asp:RadioButtonList&gt;</td><td class="mono">&lt;input type="radio" asp-for value&gt;</td></tr>
+    <tr><td class="mono">&lt;asp:Calendar&gt;</td><td class="mono">&lt;input asp-for&gt; для DateTime (type="date")</td></tr>
+    <tr><td class="mono">RequiredFieldValidator / RangeValidator / CompareValidator</td><td class="mono">[Required] / [Range] / [Compare]</td></tr>
+</table>
+
+<form method="post">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+    <div class="form-row">
+        <label asp-for="Order.Passenger"></label>
+        <input asp-for="Order.Passenger" type="text" />
+        <span asp-validation-for="Order.Passenger" class="field-validation-error"></span>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.Tariff"></label>
+        <select asp-for="Order.Tariff" asp-items="Model.Tariffs"></select>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.Seats"></label>
+        <input asp-for="Order.Seats" type="number" />
+        <span asp-validation-for="Order.Seats" class="field-validation-error"></span>
+    </div>
+    <div class="form-row">
+        <label>Оплата</label>
+        <label style="display:inline;font-weight:normal"><input type="radio" asp-for="Order.Payment" value="Карта" /> Карта</label>
+        <label style="display:inline;font-weight:normal;margin-left:12px"><input type="radio" asp-for="Order.Payment" value="Наличные" /> Наличные</label>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.Date"></label>
+        <input asp-for="Order.Date" type="date" />
+        <span asp-validation-for="Order.Date" class="field-validation-error"></span>
+    </div>
+    <div class="form-row">
+        <label style="font-weight:normal"><input asp-for="Order.ChildSeat" /> Нужно детское кресло</label>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.Email"></label>
+        <input asp-for="Order.Email" type="text" />
+        <span asp-validation-for="Order.Email" class="field-validation-error"></span>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.EmailConfirm"></label>
+        <input asp-for="Order.EmailConfirm" type="text" />
+        <span asp-validation-for="Order.EmailConfirm" class="field-validation-error"></span>
+    </div>
+    <div class="form-row">
+        <label asp-for="Order.Comment"></label>
+        <textarea asp-for="Order.Comment" rows="3"></textarea>
+    </div>
+    <button type="submit">Оформить</button>
+</form>
+
+@if (Model.Result != null)
+{
+    <h2>Результат (аналог asp:Label)</h2>
+    <div class="ok">@Model.Result</div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,71 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Ввод телефона";
+}
+<h1>Ввод международного телефонного номера</h1>
+<p class="muted">Контрольное задание: проверка номера серверным валидатором
+   (аналог <code>&lt;asp:RegularExpressionValidator&gt;</code>).</p>
+
+<form method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+    <div class="form-row">
+        <label asp-for="Form.Name"></label>
+        <input asp-for="Form.Name" type="text" placeholder="Александр" />
+        <span asp-validation-for="Form.Name" class="field-validation-error"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Form.Phone"></label>
+        <input asp-for="Form.Phone" type="tel" placeholder="+7 (999) 123-45-67" />
+        <span asp-validation-for="Form.Phone" class="field-validation-error"></span>
+    </div>
+
+    <div class="form-row">
+        <button type="submit">Отправить</button>
+        <label style="display:inline; font-weight:normal; margin-left:14px;">
+            <input type="checkbox" id="noClient" /> отключить проверку в браузере (проверит только сервер)
+        </label>
+    </div>
+</form>
+
+@if (Model.Submitted)
+{
+    if (Model.IsValid)
+    {
+        <div class="ok">
+            Номер принят. <b>@Model.Form.Name</b>, ваш телефон: <b>@Model.Form.Phone</b><br />
+            Только цифры: <span class="mono">@Model.DigitsOnly</span>, код страны: <b>+@Model.CountryCode</b>
+        </div>
+    }
+    else
+    {
+        <div class="err">Сервер отклонил данные: исправьте ошибки в форме.</div>
+    }
+}
+
+<h2>Примеры</h2>
+<table>
+    <tr><th>Номер</th><th>Результат</th></tr>
+    @foreach (var example in IndexModel.Examples)
+    {
+        <tr>
+            <td class="mono">@example</td>
+            <td>@(IndexModel.Check(example) ? "✔ корректный" : "✘ ошибка формата")</td>
+        </tr>
+    }
+</table>
+<p class="muted">Регулярное выражение: <span class="mono">@PhoneValidationApp.Models.PhoneForm.InternationalPhonePattern</span></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // переключатель, позволяющий показать, что проверка выполняется и на сервере
+        document.getElementById("noClient").addEventListener("change", function () {
+            var form = document.querySelector("form");
+            if (this.checked) { $(form).removeData("validator").removeData("unobtrusiveValidation"); $(form).off(); }
+            else { $.validator.unobtrusive.parse(form); }
+        });
+    </script>
+}
