@@ -1,0 +1,19 @@
+@page
+@model ServerVariablesModel
+@{
+    ViewData["Title"] = "Переменные сервера";
+}
+<h1>Переменные сервера</h1>
+<p>Всего переменных: <b>@Model.Variables.Count</b>. Обновите страницу или откройте её с параметрами,
+   например <a href="?name=Alex&group=241-363">?name=Alex&amp;group=241-363</a>, — изменится QUERY_STRING.</p>
+
+<table>
+    <tr><th style="width:32%">Переменная</th><th>Значение</th></tr>
+    @foreach (var item in Model.Variables)
+    {
+        <tr>
+            <td class="mono">@item.Key</td>
+            <td class="mono">@item.Value</td>
+        </tr>
+    }
+</table>

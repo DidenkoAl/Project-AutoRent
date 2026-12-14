@@ -1,0 +1,27 @@
+body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 0; color: #1f2933; background: #f6f7f9; }
+header { background: #1f3a5f; color: #fff; padding: 12px 28px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+header .brand { font-weight: 600; font-size: 17px; }
+header nav a { color: #dbe7ff; margin-right: 18px; text-decoration: none; }
+header nav a:hover { color: #fff; text-decoration: underline; }
+main { max-width: 1000px; margin: 24px auto; background: #fff; padding: 24px 32px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+footer { text-align: center; color: #7b8794; font-size: 13px; padding: 16px; }
+h1 { font-size: 24px; margin-top: 0; }
+h2 { font-size: 19px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d0d6de; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #e8eef7; }
+tr:nth-child(even) td { background: #fafbfc; }
+td.mono, .mono { font-family: Menlo, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.form-row { margin: 12px 0; }
+.form-row label { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type=text], input[type=tel], input[type=number], select, textarea { padding: 7px 9px; border: 1px solid #b8c2cc; border-radius: 4px; font-size: 15px; min-width: 260px; }
+button, .btn { background: #2f6fd1; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background: #255bb0; }
+.field-validation-error, .text-danger { color: #c62828; font-size: 14px; }
+.input-validation-error { border-color: #c62828 !important; background: #fff6f6; }
+.validation-summary-errors { color: #c62828; }
+.ok { background: #e6f4ea; border: 1px solid #9ccc9c; padding: 10px 14px; border-radius: 4px; }
+.warn { background: #fff4d6; border: 1px solid #e0c060; padding: 10px 14px; border-radius: 4px; }
+.err { background: #fdecea; border: 1px solid #e5a3a3; padding: 10px 14px; border-radius: 4px; }
+.muted { color: #7b8794; }
+code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }

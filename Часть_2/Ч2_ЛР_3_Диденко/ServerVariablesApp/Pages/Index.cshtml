@@ -1,0 +1,20 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Hello";
+}
+@* Пример из методички: вывод переменной HTTP_USER_AGENT.
+   В .aspx было: <%=Request.ServerVariables["HTTP_USER_AGENT"] %> *@
+<h1>Hello!</h1>
+<h1>I am</h1>
+<p class="mono">@Request.Headers.UserAgent</p>
+
+<p>Страница загружена: @Model.LoadedAt.ToString("dd.MM.yyyy HH:mm:ss")
+   (время сервера, вычислено в методе <code>OnGet</code> — аналог <code>Page_Load</code>).</p>
+
+<h2>Контрольное задание</h2>
+<ul>
+    <li><a asp-page="/ServerVariables">Список переменных сервера (таблица)</a></li>
+    <li><a href="/servervariables-raw">Тот же список, сформированный StringBuilder + Response.Write, как в методичке</a></li>
+    <li><a asp-page="/Environment">Переменные окружения процесса веб-сервера</a></li>
+</ul>

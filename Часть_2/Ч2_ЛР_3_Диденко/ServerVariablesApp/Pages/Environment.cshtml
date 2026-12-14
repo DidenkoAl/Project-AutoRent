@@ -1,0 +1,20 @@
+@page
+@model EnvironmentModel
+@{
+    ViewData["Title"] = "Переменные окружения";
+}
+<h1>Переменные окружения веб-сервера</h1>
+<p>Переменные окружения процесса, в котором работает веб-сервер Kestrel
+   (<code>Environment.GetEnvironmentVariables()</code>). Значения, похожие на ключи, токены и пароли, скрыты.</p>
+<p>Компьютер: <b>@Model.MachineName</b>, ОС: <b>@Model.OsDescription</b>, .NET: <b>@System.Environment.Version</b></p>
+
+<table>
+    <tr><th style="width:32%">Переменная</th><th>Значение</th></tr>
+    @foreach (var item in Model.Variables)
+    {
+        <tr>
+            <td class="mono">@item.Key</td>
+            <td class="mono">@item.Value</td>
+        </tr>
+    }
+</table>

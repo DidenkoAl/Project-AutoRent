@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — ЛР 3. Основы ASP.NET</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <header>
+        <div class="brand">ЛР 3. Основы ASP.NET</div>
+        <nav>
+            <a asp-page="/Index">Hello</a>
+            <a asp-page="/ServerVariables">Переменные сервера</a>
+            <a asp-page="/Environment">Переменные окружения</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>Лабораторная работа 3 (часть 2) · Диденко Александр Дмитриевич, группа 241-363</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
