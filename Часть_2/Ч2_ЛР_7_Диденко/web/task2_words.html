@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР 7. Задание 2 — замена оценок словами</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="loadxmldoc.js"></script>
+    <script type="application/xml" id="xmlData">
+<gradeReport id="120851">
+  <date>10-06-2008</date>
+  <subject>Computer Science Fundamentals</subject>
+  <examiner>prof.Litvinov</examiner>
+  <gradeList>
+    <gradeRecord id="1"><student>Ivanov</student><grade>4</grade></gradeRecord>
+    <gradeRecord id="2"><student>Petrov</student><grade>3</grade></gradeRecord>
+    <gradeRecord id="3"><student>Sidorov</student><grade>5</grade></gradeRecord>
+  </gradeList>
+</gradeReport>
+    </script>
+</head>
+<body>
+<h1>Замена цифровых оценок словесными</h1>
+<p class="note">Задание 2: значения узлов &lt;grade&gt; изменяются через свойство nodeValue.</p>
+
+<h2>До изменения</h2>
+<div id="before"></div>
+<h2>После изменения</h2>
+<div id="after"></div>
+<h2>Изменённый XML-документ</h2>
+<pre id="xmlText"></pre>
+
+<script>
+    // словесные эквиваленты оценок
+    var words = { "5": "excellent", "4": "good", "3": "satisfactory", "2": "unsatisfactory" };
+
+    function gradesTable(doc) {
+        var html = "<table><tr><th>Номер</th><th>Студент</th><th>Оценка</th></tr>";
+        var records = doc.getElementsByTagName("gradeRecord");
+        for (var i = 0; i < records.length; i++) {
+            html += "<tr><td>" + records[i].getAttribute("id") + "</td><td>" +
+                nodeText(records[i], "student") + "</td><td>" +
+                nodeText(records[i], "grade") + "</td></tr>";
+        }
+        return html + "</table>";
+    }
+
+    var xmlDoc = loadXMLDoc("gradeReport.xml");
+    document.getElementById("before").innerHTML = gradesTable(xmlDoc);
+
+    // Замена: для каждого <grade> берём текстовый узел и меняем nodeValue
+    var grades = xmlDoc.getElementsByTagName("grade");
+    for (var i = 0; i < grades.length; i++) {
+        var textNode = grades[i].childNodes[0];
+        var digit = textNode.nodeValue.trim();
+        if (words[digit]) {
+            textNode.nodeValue = words[digit];
+        }
+    }
+
+    document.getElementById("after").innerHTML = gradesTable(xmlDoc);
+    // сериализация изменённого дерева обратно в текст XML
+    document.getElementById("xmlText").textContent =
+        new XMLSerializer().serializeToString(xmlDoc);
+</script>
+<p><a href="index.html">← к оглавлению</a></p>
+</body>
+</html>
