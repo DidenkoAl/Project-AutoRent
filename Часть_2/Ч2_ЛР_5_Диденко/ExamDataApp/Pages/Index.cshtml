@@ -1,0 +1,96 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Таблица Exam";
+}
+@functions {
+    // ссылка сортировки: повторный щелчок по тому же столбцу меняет направление
+    string SortLink(string column) =>
+        $"?sort={column}&desc={(Model.Sort == column && !Model.Desc ? "true" : "false")}";
+    string Arrow(string column) => Model.Sort == column ? (Model.Desc ? " ▼" : " ▲") : "";
+}
+<h1>Результаты экзаменов (аналог asp:GridView)</h1>
+<p class="muted">Данные загружаются из таблицы <code>Exam</code> базы SQLite через ADO.NET
+   (SqliteConnection → SqliteCommand → DataReader → DataTable). Щелчок по заголовку — сортировка.</p>
+
+@if (Model.Message != null)
+{
+    <div class="ok">@Model.Message</div>
+}
+
+<table>
+    <tr>
+        <th><a href="@SortLink("Id")">Код@(Arrow("Id"))</a></th>
+        <th><a href="@SortLink("LastName")">Фамилия студента@(Arrow("LastName"))</a></th>
+        <th><a href="@SortLink("Subject")">Дисциплина@(Arrow("Subject"))</a></th>
+        <th><a href="@SortLink("Grade")">Оценка@(Arrow("Grade"))</a></th>
+        <th style="width:190px">Действия</th>
+    </tr>
+    @foreach (var r in Model.PageRows)
+    {
+        if (Model.EditId == r.Id)
+        {
+            @* поля строки связаны с формой editForm через атрибут form (форму нельзя вложить в <tr>) *@
+            <tr>
+                <td>@r.Id<input type="hidden" name="Edit.Id" value="@r.Id" form="editForm" /></td>
+                <td><input type="text" name="Edit.LastName" value="@r.LastName" form="editForm" style="min-width:120px" /></td>
+                <td><input type="text" name="Edit.Subject" value="@r.Subject" form="editForm" style="min-width:200px" /></td>
+                <td>
+                    <select name="Edit.Grade" form="editForm" style="min-width:60px">
+                        @for (int g = 5; g >= 2; g--)
+                        {
+                            <option value="@g" selected="@(g == r.Grade)">@g</option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <button type="submit" form="editForm">Сохранить</button>
+                    <a class="btn" href="?sort=@Model.Sort&desc=@Model.Desc&p=@Model.PageNumber" style="background:#7b8794">Отмена</a>
+                </td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <td>@r.Id</td>
+                <td>@r.LastName</td>
+                <td>@r.Subject</td>
+                <td><b>@r.Grade</b></td>
+                <td>
+                    <a href="?sort=@Model.Sort&desc=@Model.Desc&p=@Model.PageNumber&edit=@r.Id">Изменить</a> |
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@r.Id" asp-route-sort="@Model.Sort"
+                          asp-route-desc="@Model.Desc" asp-route-p="@Model.PageNumber" style="display:inline"
+                          onsubmit="return confirm('Удалить запись @r.Id (@r.LastName)?');">
+                        <button type="submit" style="background:#c62828;padding:3px 9px;font-size:13px">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+<form id="editForm" method="post" asp-page-handler="Update" asp-route-sort="@Model.Sort"
+      asp-route-desc="@Model.Desc" asp-route-p="@Model.PageNumber"></form>
+
+@* Постраничный вывод (AllowPaging в GridView) *@
+<p>
+    Страница @Model.PageNumber из @Model.TotalPages:
+    @for (int i = 1; i <= Model.TotalPages; i++)
+    {
+        if (i == Model.PageNumber) { <b>[@i]</b> }
+        else { <a href="?sort=@Model.Sort&desc=@Model.Desc&p=@i">@i</a> }
+        <text> </text>
+    }
+    · всего записей: @Model.TotalRows · средний балл: @Model.Average.ToString("0.00")
+</p>
+
+<h2>Добавить запись</h2>
+<form method="post" asp-page-handler="Insert">
+    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+    <input type="text" name="NewRecord.LastName" placeholder="Фамилия" required />
+    <input type="text" name="NewRecord.Subject" placeholder="Дисциплина" required />
+    <select name="NewRecord.Grade" style="min-width:60px">
+        <option>5</option><option>4</option><option>3</option><option>2</option>
+    </select>
+    <button type="submit">Добавить</button>
+</form>

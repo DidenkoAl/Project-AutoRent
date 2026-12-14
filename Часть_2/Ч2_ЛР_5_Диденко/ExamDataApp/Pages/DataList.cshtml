@@ -1,0 +1,46 @@
+@page
+@model DataListModel
+@{
+    ViewData["Title"] = "DataList";
+}
+@section Head {
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .item { border: 1px solid #d0d6de; border-radius: 6px; padding: 10px 14px; background: #fff; }
+        .item.alt { background: #f3f7fd; }                 /* AlternatingItemTemplate */
+        .item.selected { border: 2px solid #2f6fd1; }      /* SelectedItemTemplate */
+        .item .grade { font-size: 26px; font-weight: 700; float: right; }
+        .g5 { color: #2e7d32; } .g4 { color: #1565c0; } .g3 { color: #ef6c00; } .g2 { color: #c62828; }
+    </style>
+}
+<h1>Результаты экзаменов (аналог asp:DataList)</h1>
+<p class="muted">Каждая запись выводится по шаблону: обычный элемент, чередующийся элемент
+   и выбранный элемент (щелчок по карточке).</p>
+
+<p>Дисциплина:
+    <a href="?">все</a>
+    @foreach (var s in Model.Subjects)
+    {
+        <text> | </text><a href="?subject=@Uri.EscapeDataString(s)">@s</a>
+    }
+</p>
+
+<div class="grid">
+    @for (int i = 0; i < Model.Records.Count; i++)
+    {
+        var r = Model.Records[i];
+        string css = "item" + (i % 2 == 1 ? " alt" : "") + (r.Id == Model.Selected ? " selected" : "");
+        <a href="?subject=@Uri.EscapeDataString(Model.Subject ?? "")&selected=@r.Id" style="text-decoration:none;color:inherit">
+            <div class="@css">
+                <span class="grade g@(r.Grade)">@r.Grade</span>
+                <b>@r.LastName</b><br />
+                <span class="muted">@r.Subject</span><br />
+                <small>запись № @r.Id</small>
+                @if (r.Id == Model.Selected)
+                {
+                    <div style="margin-top:6px">Оценка словами: <b>@DataListModel.Word(r.Grade)</b></div>
+                }
+            </div>
+        </a>
+    }
+</div>
