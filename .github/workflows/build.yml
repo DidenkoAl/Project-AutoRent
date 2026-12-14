@@ -39,6 +39,8 @@ jobs:
     name: Снимки экрана AutoRent
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -51,3 +53,14 @@ jobs:
         with:
           name: screenshots
           path: Проект/Скриншоты
+      - name: Снимки в ветку screenshots
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd Проект/Скриншоты
+          git init -q -b screenshots
+          git add .
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+              commit -qm "Снимки экрана AutoRent ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" screenshots
