@@ -1,0 +1,7 @@
+[
+  { "Id": 1, "NameCategory": "Эконом" },
+  { "Id": 2, "NameCategory": "Комфорт" },
+  { "Id": 3, "NameCategory": "Бизнес" },
+  { "Id": 4, "NameCategory": "Кроссовер" },
+  { "Id": 5, "NameCategory": "Минивэн" }
+]

@@ -1,0 +1,9 @@
+[
+  { "Id": 1, "CategoryId": 1, "Brand": "Hyundai", "ModelName": "Solaris", "ReleaseDate": "15.03.2021", "PricePerDay": 2500 },
+  { "Id": 2, "CategoryId": 2, "Brand": "Toyota", "ModelName": "Camry", "ReleaseDate": "01.06.2022", "PricePerDay": 4800 },
+  { "Id": 3, "CategoryId": 3, "Brand": "Mercedes-Benz", "ModelName": "E 200", "ReleaseDate": "20.02.2023", "PricePerDay": 9500 },
+  { "Id": 4, "CategoryId": 4, "Brand": "Haval", "ModelName": "Jolion", "ReleaseDate": "10.09.2023", "PricePerDay": 3900 },
+  { "Id": 5, "CategoryId": 1, "Brand": "Kia", "ModelName": "Rio", "ReleaseDate": "05.11.2020", "PricePerDay": 2300 },
+  { "Id": 6, "CategoryId": 5, "Brand": "Kia", "ModelName": "Carnival", "ReleaseDate": "12.04.2022", "PricePerDay": 7200 },
+  { "Id": 7, "CategoryId": 2, "Brand": "Skoda", "ModelName": "Octavia", "ReleaseDate": "28.08.2021", "PricePerDay": 3600 }
+]

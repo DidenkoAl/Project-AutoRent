@@ -1,0 +1,20 @@
+<!-- Стиль кнопок меню. В WPF это Style x:Key="ButtonMenu" и Style="{StaticResource ButtonMenu}";
+     в Avalonia стиль задаётся селектором Button.menu и подключается к кнопке через Classes="menu".
+     Значения берутся из словаря ресурсов DictionaryApp.axaml. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Button.menu">
+        <Setter Property="Height" Value="{DynamicResource ButtonMenuHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource ButtonMenuMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource ButtonMenuPadding}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonMenuBorderBrush}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.header">
+        <Setter Property="Margin" Value="8" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+    </Style>
+</Styles>
