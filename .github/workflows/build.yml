@@ -1,0 +1,48 @@
+# Автоматическая сборка: при каждом push GitHub собирает все лабораторные
+# и итоговый проект, запускает модульные тесты и делает снимки экрана сайта.
+name: Сборка и тесты
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Сборка лабораторных и проекта
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Сборка всех проектов и модульные тесты
+        run: bash build_all.sh
+      - name: Итог в сводку
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^(OK|ОШИБКА)|Собрано|Passed!|Failed!|error" build_log.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build_log.txt
+
+  screenshots:
+    name: Снимки экрана AutoRent
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Запуск сайта и снимки страниц
+        run: bash Проект/screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: Проект/Скриншоты
