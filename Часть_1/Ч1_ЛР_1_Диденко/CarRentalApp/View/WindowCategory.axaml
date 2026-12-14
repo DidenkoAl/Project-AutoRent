@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarRentalApp.View.WindowCategory"
+        Title="Классы автомобилей" Width="380" Height="320">
+    <!-- шаблон экранной формы для классов автомобилей -->
+    <DockPanel Background="#FFD8D8D8">
+        <TextBlock DockPanel.Dock="Top" Margin="8" HorizontalAlignment="Center" FontWeight="SemiBold"
+                   Text="Список классов автомобилей" />
+        <DataGrid x:Name="dgCategory" Background="#FFD3CDCD" AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Код" Width="60" />
+                <DataGridTextColumn Header="Наименование класса" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
