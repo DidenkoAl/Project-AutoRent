@@ -28,7 +28,7 @@
                     @foreach (var b in Model.Upcoming)
                     {
                         <tr>
-                            <td><a asp-action="BookingDetails" asp-route-id="@b.Id">@b.Code</a></td>
+                            <td class="nowrap"><a asp-action="BookingDetails" asp-route-id="@b.Id">@b.Code</a></td>
                             <td>@b.CarTitle</td>
                             <td>@b.ClientName<br /><span class="muted small">@Fmt.Phone(b.ClientPhone)</span></td>
                             <td class="nowrap">@Fmt.Date(b.StartDate) — @Fmt.Date(b.EndDate)</td>
