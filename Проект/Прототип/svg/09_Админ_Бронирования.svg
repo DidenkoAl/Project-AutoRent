@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900"><title>Панель администратора — бронирования</title><rect width="1440" height="900" fill="#F8FAFC"/>
+<g id="Шапка">
+<rect x="0" y="0" width="1440" height="68" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="68" x2="1440" y2="68" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="120" y="16" width="36" height="36" rx="10" fill="#2563EB"/>
+<path d="M126,38 c0,-4 2,-6 6,-6.5 l9,-1.4 6,-7 c1.6,-1.8 3.6,-2.6 6,-2.6 h0 l0,0" fill="none"/>
+<g transform="translate(127,23) scale(0.34)"><path d="M6 38c0-4 2-6 6-6.5l9-1.4 6-7c1.6-1.8 3.6-2.6 6-2.6h8c2.8 0 4.9 1.2 6.4 3.5l3.3 5.1 4.2.8c2.4.5 3.6 2.2 3.6 4.5v5c0 1.3-.9 2.2-2.2 2.2H8.2C6.9 41.6 6 40.7 6 39.4z" fill="#fff"/><circle cx="19" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/><circle cx="47" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/></g>
+<text x="166" y="42" font-family="Inter" font-size="22" font-weight="800" fill="#0F172A">Auto<tspan fill="#2563EB">Rent</tspan></text>
+<text x="310" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Главная</text>
+<text x="398.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Автомобили</text>
+<text x="512.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Условия аренды</text>
+<text x="660.6" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Мои бронирования</text>
+<text x="826.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#2563EB" text-anchor="start">Администрирование</text>
+<rect x="826.2" y="66" width="146.2" height="2" rx="0" fill="#2563EB"/>
+<text x="1170" y="40" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">+7 (495) 123-45-67</text>
+<g id="Кнопка: Выйти">
+<rect x="1190" y="17" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1255.0" y="39.04" font-family="Inter" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">Выйти</text>
+</g>
+</g>
+<g id="Меню администратора">
+<rect x="0" y="69" width="240" height="831" rx="0" fill="#0F172A"/>
+<text x="28" y="110" font-family="Inter" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="start" letter-spacing="0.8">УПРАВЛЕНИЕ</text>
+<text x="30" y="154" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">▦  Сводка</text>
+<rect x="16" y="174" width="208" height="40" rx="8" fill="#1E293B"/>
+<text x="30" y="200" font-family="Inter" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="start">☰  Бронирования</text>
+<text x="30" y="246" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">⛟  Автопарк</text>
+<text x="30" y="292" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">☺  Клиенты</text>
+<text x="28" y="340" font-family="Inter" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="start" letter-spacing="0.8">САЙТ</text>
+<text x="30" y="380" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">↗  Открыть сайт</text>
+</g>
+<text x="272" y="130" font-family="Inter" font-size="34" font-weight="800" fill="#0F172A" text-anchor="start">Бронирования</text>
+<rect x="272" y="156" width="48.8" height="30" rx="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/>
+<text x="296.4" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1D4ED8" text-anchor="middle">Все</text>
+<rect x="328.8" y="156" width="64.0" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="360.8" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1E293B" text-anchor="middle">Новая</text>
+<rect x="400.8" y="156" width="117.19999999999999" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="459.4" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1E293B" text-anchor="middle">Подтверждена</text>
+<rect x="526.0" y="156" width="71.6" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="561.8" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1E293B" text-anchor="middle">Выдана</text>
+<rect x="605.6" y="156" width="94.39999999999999" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="652.8000000000001" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1E293B" text-anchor="middle">Завершена</text>
+<rect x="708.0" y="156" width="86.8" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="751.4" y="176" font-family="Inter" font-size="13" font-weight="500" fill="#1E293B" text-anchor="middle">Отменена</text>
+<g id="Поле: ">
+<text x="1000" y="152" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4"></text>
+<rect x="1000" y="160" width="290" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1012" y="187.0" font-family="Inter" font-size="15" font-weight="400" fill="#64748B" text-anchor="start">Код, клиент, телефон</text>
+</g>
+<g id="Кнопка: Найти">
+<rect x="1300" y="160" width="108" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1354.0" y="187.04" font-family="Inter" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">Найти</text>
+</g>
+<rect x="272" y="216" width="1136" height="470" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="273" y="217" width="1134" height="42" rx="0" fill="#F8FAFC"/>
+<text x="292" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">КОД</text>
+<text x="412" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">АВТОМОБИЛЬ</text>
+<text x="582" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">КЛИЕНТ</text>
+<text x="792" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ПЕРИОД</text>
+<text x="1000" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">СУММА</text>
+<text x="1080" y="243" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">СТАТУС</text>
+<text x="292" y="296" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-DEMO04</text>
+<text x="412" y="296" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Kia Carnival</text>
+<text x="582" y="296" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Петров Иван Сергеевич</text>
+<text x="792" y="296" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">25.11.2026 — 02.12.2026</text>
+<text x="1060" y="296" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">45 360 ₽</text>
+<rect x="1080" y="280" width="57.2" height="22" rx="11" fill="#DBEAFE"/>
+<text x="1108.6" y="295" font-family="Inter" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">Новая</text>
+<g id="Кнопка: Подтвердить">
+<rect x="1220" y="274" width="110" height="32" rx="8" fill="#2563EB"/>
+<text x="1275.0" y="294.68" font-family="Inter" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Подтвердить</text>
+</g>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="274" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="294.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="320" x2="1407" y2="320" stroke="#E2E8F0" stroke-width="1"/>
+<text x="292" y="360" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-7K3F9Q</text>
+<text x="412" y="360" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Toyota Camry</text>
+<text x="582" y="360" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Диденко Александр Д.</text>
+<text x="792" y="360" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">20.11.2026 — 27.11.2026</text>
+<text x="1060" y="360" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">38 640 ₽</text>
+<rect x="1080" y="344" width="57.2" height="22" rx="11" fill="#DBEAFE"/>
+<text x="1108.6" y="359" font-family="Inter" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">Новая</text>
+<g id="Кнопка: Подтвердить">
+<rect x="1220" y="338" width="110" height="32" rx="8" fill="#2563EB"/>
+<text x="1275.0" y="358.68" font-family="Inter" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Подтвердить</text>
+</g>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="338" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="358.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="384" x2="1407" y2="384" stroke="#E2E8F0" stroke-width="1"/>
+<text x="292" y="424" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-DEMO03</text>
+<text x="412" y="424" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Mercedes-Benz E 200</text>
+<text x="582" y="424" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Ковалёв Дмитрий А.</text>
+<text x="792" y="424" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">21.11.2026 — 24.11.2026</text>
+<text x="1060" y="424" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">27 075 ₽</text>
+<rect x="1080" y="408" width="109.28" height="22" rx="11" fill="#E0E7FF"/>
+<text x="1134.64" y="423" font-family="Inter" font-size="12" font-weight="700" fill="#4338CA" text-anchor="middle">Подтверждена</text>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="402" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="422.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="448" x2="1407" y2="448" stroke="#E2E8F0" stroke-width="1"/>
+<text x="292" y="488" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-DEMO02</text>
+<text x="412" y="488" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Haval Jolion</text>
+<text x="582" y="488" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Смирнова Анна О.</text>
+<text x="792" y="488" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">17.11.2026 — 22.11.2026</text>
+<text x="1060" y="488" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">18 525 ₽</text>
+<rect x="1080" y="472" width="64.64" height="22" rx="11" fill="#FEF3C7"/>
+<text x="1112.32" y="487" font-family="Inter" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">Выдана</text>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="466" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="486.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="512" x2="1407" y2="512" stroke="#E2E8F0" stroke-width="1"/>
+<text x="292" y="552" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-DEMO01</text>
+<text x="412" y="552" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Toyota Camry</text>
+<text x="582" y="552" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Петров Иван Сергеевич</text>
+<text x="792" y="552" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">07.11.2026 — 11.11.2026</text>
+<text x="1060" y="552" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">18 240 ₽</text>
+<rect x="1080" y="536" width="86.96" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1123.48" y="551" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">Завершена</text>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="530" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="550.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="576" x2="1407" y2="576" stroke="#E2E8F0" stroke-width="1"/>
+<text x="292" y="616" font-family="Inter" font-size="15" font-weight="700" fill="#2563EB" text-anchor="start">AR-DEMO05</text>
+<text x="412" y="616" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Hyundai Solaris</text>
+<text x="582" y="616" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Смирнова Анна О.</text>
+<text x="792" y="616" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">29.11.2026 — 01.12.2026</text>
+<text x="1060" y="616" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">5 000 ₽</text>
+<rect x="1080" y="600" width="79.52" height="22" rx="11" fill="#F1F5F9"/>
+<text x="1119.76" y="615" font-family="Inter" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">Отменена</text>
+<g id="Кнопка: Открыть">
+<rect x="1340" y="594" width="56" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1368.0" y="614.32" font-family="Inter" font-size="12" font-weight="600" fill="#1E293B" text-anchor="middle">Открыть</text>
+</g>
+<line x1="273" y1="640" x2="1407" y2="640" stroke="#E2E8F0" stroke-width="1"/>
+</svg>

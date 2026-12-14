@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000"><title>Панель администратора — автопарк</title><rect width="1440" height="1000" fill="#F8FAFC"/>
+<g id="Шапка">
+<rect x="0" y="0" width="1440" height="68" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="68" x2="1440" y2="68" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="120" y="16" width="36" height="36" rx="10" fill="#2563EB"/>
+<path d="M126,38 c0,-4 2,-6 6,-6.5 l9,-1.4 6,-7 c1.6,-1.8 3.6,-2.6 6,-2.6 h0 l0,0" fill="none"/>
+<g transform="translate(127,23) scale(0.34)"><path d="M6 38c0-4 2-6 6-6.5l9-1.4 6-7c1.6-1.8 3.6-2.6 6-2.6h8c2.8 0 4.9 1.2 6.4 3.5l3.3 5.1 4.2.8c2.4.5 3.6 2.2 3.6 4.5v5c0 1.3-.9 2.2-2.2 2.2H8.2C6.9 41.6 6 40.7 6 39.4z" fill="#fff"/><circle cx="19" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/><circle cx="47" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/></g>
+<text x="166" y="42" font-family="Inter" font-size="22" font-weight="800" fill="#0F172A">Auto<tspan fill="#2563EB">Rent</tspan></text>
+<text x="310" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Главная</text>
+<text x="398.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Автомобили</text>
+<text x="512.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Условия аренды</text>
+<text x="660.6" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Мои бронирования</text>
+<text x="826.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#2563EB" text-anchor="start">Администрирование</text>
+<rect x="826.2" y="66" width="146.2" height="2" rx="0" fill="#2563EB"/>
+<text x="1170" y="40" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">+7 (495) 123-45-67</text>
+<g id="Кнопка: Выйти">
+<rect x="1190" y="17" width="130" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1255.0" y="39.04" font-family="Inter" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">Выйти</text>
+</g>
+</g>
+<g id="Меню администратора">
+<rect x="0" y="69" width="240" height="931" rx="0" fill="#0F172A"/>
+<text x="28" y="110" font-family="Inter" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="start" letter-spacing="0.8">УПРАВЛЕНИЕ</text>
+<text x="30" y="154" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">▦  Сводка</text>
+<text x="30" y="200" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">☰  Бронирования</text>
+<rect x="16" y="220" width="208" height="40" rx="8" fill="#1E293B"/>
+<text x="30" y="246" font-family="Inter" font-size="15" font-weight="500" fill="#FFFFFF" text-anchor="start">⛟  Автопарк</text>
+<text x="30" y="292" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">☺  Клиенты</text>
+<text x="28" y="340" font-family="Inter" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="start" letter-spacing="0.8">САЙТ</text>
+<text x="30" y="380" font-family="Inter" font-size="15" font-weight="500" fill="#E2E8F0" text-anchor="start">↗  Открыть сайт</text>
+</g>
+<text x="272" y="130" font-family="Inter" font-size="34" font-weight="800" fill="#0F172A" text-anchor="start">Автопарк</text>
+<g id="Кнопка: + Добавить автомобиль">
+<rect x="1180" y="100" width="228" height="44" rx="10" fill="#2563EB"/>
+<text x="1294.0" y="127.4" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Добавить автомобиль</text>
+</g>
+<rect x="272" y="160" width="1136" height="520" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="273" y="161" width="1134" height="42" rx="0" fill="#F8FAFC"/>
+<text x="380" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">АВТОМОБИЛЬ</text>
+<text x="580" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">КЛАСС</text>
+<text x="700" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ГОД</text>
+<text x="780" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">КПП / ТОПЛИВО</text>
+<text x="1050" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ЦЕНА</text>
+<text x="1100" y="187" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">СТАТУС</text>
+<g id="car-sedan" transform="translate(292,222) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M18,98 C16,84 26,77 44,75 L92,70 C108,52 128,44 150,43 L198,43 C222,44 238,56 252,68 L288,73 C303,76 308,86 307,97 L307,104 C307,109 303,111 298,111 L24,111 C20,111 18,108 18,104 Z" fill="#E5E7EB" stroke="#94A3B8" stroke-width="1.5"/>
+<path d="M102,69 C116,55 132,49 150,49 L170,49 L170,69 Z M178,49 L198,49 C216,50 230,58 242,69 L178,69 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="80" cy="111" r="21" fill="#1F2937"/><circle cx="80" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="80" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="250" cy="111" r="21" fill="#1F2937"/><circle cx="250" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="250" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="250" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Hyundai Solaris</text>
+<text x="580" y="250" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Эконом</text>
+<text x="700" y="250" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2023</text>
+<text x="780" y="250" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Бензин</text>
+<text x="1080" y="250" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">2 500 ₽</text>
+<rect x="1100" y="234" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="249" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="228" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="248.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="228" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="248.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="276" x2="1407" y2="276" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-hatch" transform="translate(292,294) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M22,98 C20,84 30,77 48,75 L96,69 C112,50 132,41 156,40 L226,40 C246,41 258,52 268,68 L286,74 C298,78 300,88 300,98 L300,104 C300,109 296,111 291,111 L28,111 C24,111 22,108 22,104 Z" fill="#DC2626"/>
+<path d="M106,68 C120,53 136,47 156,47 L178,47 L178,68 Z M186,47 L224,47 C240,48 250,56 256,68 L186,68 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="82" cy="111" r="21" fill="#1F2937"/><circle cx="82" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="82" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="244" cy="111" r="21" fill="#1F2937"/><circle cx="244" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="244" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="322" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Kia Rio X</text>
+<text x="580" y="322" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Эконом</text>
+<text x="700" y="322" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2022</text>
+<text x="780" y="322" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Бензин</text>
+<text x="1080" y="322" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">2 400 ₽</text>
+<rect x="1100" y="306" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="321" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="300" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="320.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="300" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="320.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="348" x2="1407" y2="348" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-sedan" transform="translate(292,366) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M18,98 C16,84 26,77 44,75 L92,70 C108,52 128,44 150,43 L198,43 C222,44 238,56 252,68 L288,73 C303,76 308,86 307,97 L307,104 C307,109 303,111 298,111 L24,111 C20,111 18,108 18,104 Z" fill="#111827"/>
+<path d="M102,69 C116,55 132,49 150,49 L170,49 L170,69 Z M178,49 L198,49 C216,50 230,58 242,69 L178,69 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="80" cy="111" r="21" fill="#1F2937"/><circle cx="80" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="80" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="250" cy="111" r="21" fill="#1F2937"/><circle cx="250" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="250" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="394" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Toyota Camry</text>
+<text x="580" y="394" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Комфорт</text>
+<text x="700" y="394" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2023</text>
+<text x="780" y="394" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Бензин</text>
+<text x="1080" y="394" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">4 800 ₽</text>
+<rect x="1100" y="378" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="393" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="372" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="392.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="372" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="392.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="420" x2="1407" y2="420" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-suv" transform="translate(292,438) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M16,96 C14,80 24,72 42,70 L82,64 C96,44 112,32 138,31 L226,31 C250,32 262,44 274,62 L292,66 C306,70 310,82 309,94 L309,102 C309,108 305,110 300,110 L22,110 C18,110 16,107 16,102 Z" fill="#16A34A"/>
+<path d="M92,63 C104,46 118,38 138,38 L172,38 L172,63 Z M180,38 L224,38 C242,39 252,48 262,63 L180,63 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="78" cy="110" r="24" fill="#1F2937"/><circle cx="78" cy="110" r="11.5" fill="#9CA3AF"/><circle cx="78" cy="110" r="3.8" fill="#4B5563"/>
+<circle cx="252" cy="110" r="24" fill="#1F2937"/><circle cx="252" cy="110" r="11.5" fill="#9CA3AF"/><circle cx="252" cy="110" r="3.8" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="466" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Haval Jolion</text>
+<text x="580" y="466" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Кроссовер</text>
+<text x="700" y="466" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2023</text>
+<text x="780" y="466" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Бензин</text>
+<text x="1080" y="466" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">3 900 ₽</text>
+<rect x="1100" y="450" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="465" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="444" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="464.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="444" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="464.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="492" x2="1407" y2="492" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-sedan" transform="translate(292,510) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M18,98 C16,84 26,77 44,75 L92,70 C108,52 128,44 150,43 L198,43 C222,44 238,56 252,68 L288,73 C303,76 308,86 307,97 L307,104 C307,109 303,111 298,111 L24,111 C20,111 18,108 18,104 Z" fill="#0F172A"/>
+<path d="M102,69 C116,55 132,49 150,49 L170,49 L170,69 Z M178,49 L198,49 C216,50 230,58 242,69 L178,69 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="80" cy="111" r="21" fill="#1F2937"/><circle cx="80" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="80" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="250" cy="111" r="21" fill="#1F2937"/><circle cx="250" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="250" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="538" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Mercedes-Benz E 200</text>
+<text x="580" y="538" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Бизнес</text>
+<text x="700" y="538" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2023</text>
+<text x="780" y="538" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Бензин</text>
+<text x="1080" y="538" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">9 500 ₽</text>
+<rect x="1100" y="522" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="537" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="516" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="536.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="516" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="536.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="564" x2="1407" y2="564" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-minivan" transform="translate(292,582) scale(0.2188)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g transform="translate(324,0) scale(-1,1)">
+<path d="M18,98 C16,80 26,70 44,66 L70,40 C80,30 92,27 108,27 L268,27 C286,27 296,36 300,52 L306,80 C309,90 309,96 308,100 L308,104 C308,109 304,111 299,111 L24,111 C20,111 18,108 18,104 Z" fill="#374151"/>
+<path d="M80,62 L98,40 C104,35 108,34 116,34 L150,34 L150,62 Z M158,34 L214,34 L214,62 L158,62 Z M222,34 L268,34 C282,34 288,40 291,52 L294,62 L222,62 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="78" cy="111" r="21" fill="#1F2937"/><circle cx="78" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="78" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="252" cy="111" r="21" fill="#1F2937"/><circle cx="252" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="252" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="380" y="610" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">Kia Carnival</text>
+<text x="580" y="610" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Минивэн</text>
+<text x="700" y="610" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2022</text>
+<text x="780" y="610" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">АКПП · Дизель</text>
+<text x="1080" y="610" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">7 200 ₽</text>
+<rect x="1100" y="594" width="79.52" height="22" rx="11" fill="#DCFCE7"/>
+<text x="1139.76" y="609" font-family="Inter" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">На сайте</text>
+<g id="Кнопка: Изменить">
+<rect x="1204" y="588" width="96" height="32" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1252.0" y="608.68" font-family="Inter" font-size="13" font-weight="600" fill="#1E293B" text-anchor="middle">Изменить</text>
+</g>
+<g id="Кнопка: Удалить">
+<rect x="1310" y="588" width="86" height="32" rx="8" fill="#FFFFFF" stroke="#FECACA" stroke-width="1"/>
+<text x="1353.0" y="608.68" font-family="Inter" font-size="13" font-weight="600" fill="#DC2626" text-anchor="middle">Удалить</text>
+</g>
+<line x1="273" y1="636" x2="1407" y2="636" stroke="#E2E8F0" stroke-width="1"/>
+<g id="Форма автомобиля (модальное окно)">
+<rect x="0" y="0" width="0" height="0" rx="0" fill="none"/>
+<text x="272" y="730" font-family="Inter" font-size="22" font-weight="700" fill="#0F172A" text-anchor="start">Форма добавления / изменения автомобиля</text>
+<rect x="272" y="750" width="760" height="220" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<g id="Поле: Марка">
+<text x="296" y="784" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">МАРКА</text>
+<rect x="296" y="792" width="220" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="308" y="819.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Toyota</text>
+</g>
+<g id="Поле: Модель">
+<text x="532" y="784" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">МОДЕЛЬ</text>
+<rect x="532" y="792" width="220" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="544" y="819.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Camry</text>
+</g>
+<g id="Поле: Класс">
+<text x="768" y="784" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">КЛАСС</text>
+<rect x="768" y="792" width="240" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="780" y="819.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Комфорт</text>
+<path d="M984,811.0 l6,6 l6,-6" stroke="#64748B" stroke-width="2" fill="none"/>
+</g>
+<g id="Поле: Год выпуска">
+<text x="296" y="870" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ГОД ВЫПУСКА</text>
+<rect x="296" y="878" width="150" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="308" y="905.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">2023</text>
+</g>
+<g id="Поле: Цена за сутки, ₽">
+<text x="462" y="870" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ЦЕНА ЗА СУТКИ, ₽</text>
+<rect x="462" y="878" width="170" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="474" y="905.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">4800</text>
+</g>
+<g id="Поле: Залог, ₽">
+<text x="648" y="870" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="start" letter-spacing="0.4">ЗАЛОГ, ₽</text>
+<rect x="648" y="878" width="170" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="660" y="905.0" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">20000</text>
+</g>
+<g id="Кнопка: Сохранить">
+<rect x="838" y="878" width="170" height="44" rx="10" fill="#2563EB"/>
+<text x="923.0" y="905.4" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Сохранить</text>
+</g>
+<rect x="1056" y="750" width="352" height="220" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1076" y="786" font-family="Inter" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Внешний вид в каталоге</text>
+<rect x="1076" y="800" width="312" height="120" rx="10" fill="#F1F5F9"/>
+<g id="car-sedan" transform="translate(1096,806) scale(0.8500)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M18,98 C16,84 26,77 44,75 L92,70 C108,52 128,44 150,43 L198,43 C222,44 238,56 252,68 L288,73 C303,76 308,86 307,97 L307,104 C307,109 303,111 298,111 L24,111 C20,111 18,108 18,104 Z" fill="#111827"/>
+<path d="M102,69 C116,55 132,49 150,49 L170,49 L170,69 Z M178,49 L198,49 C216,50 230,58 242,69 L178,69 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="80" cy="111" r="21" fill="#1F2937"/><circle cx="80" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="80" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="250" cy="111" r="21" fill="#1F2937"/><circle cx="250" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="250" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="1076" y="948" font-family="Inter" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">Цвет кузова и тип кузова → иллюстрация</text>
+</g>
+</svg>

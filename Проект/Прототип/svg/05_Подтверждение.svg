@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100"><title>Бронирование оформлено</title><rect width="1440" height="1100" fill="#F8FAFC"/>
+<g id="Шапка">
+<rect x="0" y="0" width="1440" height="68" rx="0" fill="#FFFFFF"/>
+<line x1="0" y1="68" x2="1440" y2="68" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="120" y="16" width="36" height="36" rx="10" fill="#2563EB"/>
+<path d="M126,38 c0,-4 2,-6 6,-6.5 l9,-1.4 6,-7 c1.6,-1.8 3.6,-2.6 6,-2.6 h0 l0,0" fill="none"/>
+<g transform="translate(127,23) scale(0.34)"><path d="M6 38c0-4 2-6 6-6.5l9-1.4 6-7c1.6-1.8 3.6-2.6 6-2.6h8c2.8 0 4.9 1.2 6.4 3.5l3.3 5.1 4.2.8c2.4.5 3.6 2.2 3.6 4.5v5c0 1.3-.9 2.2-2.2 2.2H8.2C6.9 41.6 6 40.7 6 39.4z" fill="#fff"/><circle cx="19" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/><circle cx="47" cy="42" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="3"/></g>
+<text x="166" y="42" font-family="Inter" font-size="22" font-weight="800" fill="#0F172A">Auto<tspan fill="#2563EB">Rent</tspan></text>
+<text x="310" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Главная</text>
+<text x="398.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#2563EB" text-anchor="start">Автомобили</text>
+<rect x="398.2" y="66" width="86.0" height="2" rx="0" fill="#2563EB"/>
+<text x="512.2" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Условия аренды</text>
+<text x="660.6" y="40" font-family="Inter" font-size="15" font-weight="500" fill="#1E293B" text-anchor="start">Мои бронирования</text>
+<text x="1170" y="40" font-family="Inter" font-size="15" font-weight="700" fill="#0F172A" text-anchor="end">+7 (495) 123-45-67</text>
+<g id="Кнопка: Арендовать">
+<rect x="1190" y="17" width="130" height="34" rx="8" fill="#2563EB"/>
+<text x="1255.0" y="39.04" font-family="Inter" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Арендовать</text>
+</g>
+</g>
+<circle cx="323" cy="110" r="13" fill="#2563EB"/>
+<text x="323" y="115" font-family="Inter" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="344" y="115" font-family="Inter" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Автомобиль</text>
+<circle cx="553" cy="110" r="13" fill="#2563EB"/>
+<text x="553" y="115" font-family="Inter" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="574" y="115" font-family="Inter" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Данные и услуги</text>
+<circle cx="783" cy="110" r="13" fill="#2563EB"/>
+<text x="783" y="115" font-family="Inter" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="804" y="115" font-family="Inter" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Подтверждение</text>
+<g id="Успех">
+<rect x="310" y="144" width="820" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="720" cy="214" r="36" fill="#DCFCE7"/>
+<path d="M704,214 l11,11 l22,-24" stroke="#16A34A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720" y="290" font-family="Inter" font-size="30" font-weight="800" fill="#0F172A" text-anchor="middle">Бронирование оформлено!</text>
+<text x="720" y="322" font-family="Inter" font-size="15" font-weight="400" fill="#64748B" text-anchor="middle">Мы позвоним по номеру +7 (999) 123-45-67 в течение 15 минут.</text>
+<text x="720" y="362" font-family="Inter" font-size="12" font-weight="600" fill="#64748B" text-anchor="middle" letter-spacing="0.4">КОД БРОНИРОВАНИЯ</text>
+<rect x="610" y="376" width="220" height="50" rx="10" fill="#DBEAFE"/>
+<text x="720" y="410" font-family="Inter" font-size="26" font-weight="800" fill="#1D4ED8" text-anchor="middle" letter-spacing="2">AR-7K3F9Q</text>
+<text x="720" y="458" font-family="Inter" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle">Сохраните код — по нему и телефону можно проверить или отменить бронь.</text>
+</g>
+<g id="Детали">
+<rect x="310" y="508" width="820" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<g id="car-sedan" transform="translate(334,528) scale(0.4688)">
+<ellipse cx="164" cy="128" rx="140" ry="6" fill="#000" opacity="0.12"/>
+<g>
+<path d="M18,98 C16,84 26,77 44,75 L92,70 C108,52 128,44 150,43 L198,43 C222,44 238,56 252,68 L288,73 C303,76 308,86 307,97 L307,104 C307,109 303,111 298,111 L24,111 C20,111 18,108 18,104 Z" fill="#111827"/>
+<path d="M102,69 C116,55 132,49 150,49 L170,49 L170,69 Z M178,49 L198,49 C216,50 230,58 242,69 L178,69 Z" fill="#BFDBFE" opacity="0.92"/>
+<circle cx="80" cy="111" r="21" fill="#1F2937"/><circle cx="80" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="80" cy="111" r="3.4" fill="#4B5563"/>
+<circle cx="250" cy="111" r="21" fill="#1F2937"/><circle cx="250" cy="111" r="10.1" fill="#9CA3AF"/><circle cx="250" cy="111" r="3.4" fill="#4B5563"/>
+</g>
+<rect x="292" y="84" width="12" height="6" rx="2" fill="#FDE68A"/><rect x="20" y="86" width="9" height="6" rx="2" fill="#F87171"/>
+</g>
+<text x="500" y="562" font-family="Inter" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Toyota Camry</text>
+<text x="500" y="586" font-family="Inter" font-size="15" font-weight="400" fill="#64748B" text-anchor="start">20.11.2026 — 27.11.2026 · 7 суток</text>
+<text x="334" y="650" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Аренда</text>
+<text x="1106" y="650" font-family="Inter" font-size="15" font-weight="600" fill="#0F172A" text-anchor="end">33 600 ₽</text>
+<line x1="334" y1="666" x2="1106" y2="666" stroke="#E2E8F0" stroke-width="1"/>
+<text x="334" y="694" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Скидка 10 %</text>
+<text x="1106" y="694" font-family="Inter" font-size="15" font-weight="600" fill="#16A34A" text-anchor="end">−3 360 ₽</text>
+<line x1="334" y1="710" x2="1106" y2="710" stroke="#E2E8F0" stroke-width="1"/>
+<text x="334" y="738" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Детское кресло</text>
+<text x="1106" y="738" font-family="Inter" font-size="15" font-weight="600" fill="#0F172A" text-anchor="end">2 100 ₽</text>
+<line x1="334" y1="754" x2="1106" y2="754" stroke="#E2E8F0" stroke-width="1"/>
+<text x="334" y="782" font-family="Inter" font-size="15" font-weight="400" fill="#1E293B" text-anchor="start">Полная страховка (КАСКО без франшизы)</text>
+<text x="1106" y="782" font-family="Inter" font-size="15" font-weight="600" fill="#0F172A" text-anchor="end">6 300 ₽</text>
+<line x1="334" y1="798" x2="1106" y2="798" stroke="#E2E8F0" stroke-width="1"/>
+<text x="334" y="826" font-family="Inter" font-size="15" font-weight="700" fill="#1E293B" text-anchor="start">Итого к оплате</text>
+<text x="1106" y="826" font-family="Inter" font-size="20" font-weight="600" fill="#0F172A" text-anchor="end">38 640 ₽</text>
+<line x1="334" y1="842" x2="1106" y2="842" stroke="#E2E8F0" stroke-width="1"/>
+<g id="Кнопка: Мои бронирования">
+<rect x="334" y="864" width="200" height="44" rx="10" fill="#2563EB"/>
+<text x="434.0" y="891.4" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Мои бронирования</text>
+</g>
+<g id="Кнопка: Вернуться в каталог">
+<rect x="550" y="864" width="230" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="665.0" y="891.4" font-family="Inter" font-size="15" font-weight="600" fill="#1E293B" text-anchor="middle">Вернуться в каталог</text>
+</g>
+</g>
+</svg>
