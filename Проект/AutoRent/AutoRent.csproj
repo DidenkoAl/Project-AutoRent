@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Итоговый проект: веб-приложение «Аренда автомобилей» (ASP.NET Core MVC + ADO.NET) -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AutoRent</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ADO.NET-провайдер для SQLite: SqliteConnection, SqliteCommand, SqliteDataReader -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.18" />
+  </ItemGroup>
+
+</Project>

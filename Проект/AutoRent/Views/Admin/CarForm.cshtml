@@ -1,0 +1,111 @@
+@model CarFormViewModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Новый автомобиль" : "Изменение: " + Model.Car.Title;
+    ViewData["HideFooter"] = true;
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <div class="breadcrumbs"><a asp-action="Cars">Автопарк</a> / @ViewData["Title"]</div>
+        <h1>@ViewData["Title"]</h1>
+        <form method="post" asp-action="CarSave" style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start">
+            <input type="hidden" asp-for="Car.Id" />
+            <div class="card card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label asp-for="Car.Brand">Марка</label>
+                        <input asp-for="Car.Brand" type="text" />
+                        <span asp-validation-for="Car.Brand" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Model">Модель</label>
+                        <input asp-for="Car.Model" type="text" />
+                        <span asp-validation-for="Car.Model" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.CategoryId">Класс</label>
+                        <select asp-for="Car.CategoryId">
+                            @foreach (var c in Model.Categories)
+                            {
+                                <option value="@c.Id">@c.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Car.CategoryId" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Year">Год выпуска</label>
+                        <input asp-for="Car.Year" type="number" min="1990" max="@(DateTime.Today.Year + 1)" />
+                        <span asp-validation-for="Car.Year" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Transmission">Коробка передач</label>
+                        <select asp-for="Car.Transmission" asp-items="@(new SelectList(CarFormViewModel.Transmissions))"></select>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Fuel">Топливо</label>
+                        <select asp-for="Car.Fuel" asp-items="@(new SelectList(CarFormViewModel.Fuels))"></select>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Seats">Мест</label>
+                        <input asp-for="Car.Seats" type="number" min="2" max="9" />
+                        <span asp-validation-for="Car.Seats" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.BodyType">Тип кузова</label>
+                        <select asp-for="Car.BodyType" id="bodyType">
+                            @foreach (var b in CarFormViewModel.BodyTypes)
+                            {
+                                <option value="@b.Value">@b.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.PricePerDay">Цена за сутки, ₽</label>
+                        <input asp-for="Car.PricePerDay" type="number" min="100" step="100" value="@((int)Model.Car.PricePerDay)" />
+                        <span asp-validation-for="Car.PricePerDay" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Car.Deposit">Залог, ₽</label>
+                        <input asp-for="Car.Deposit" type="number" min="0" step="1000" value="@((int)Model.Car.Deposit)" />
+                        <span asp-validation-for="Car.Deposit" class="field-validation-error"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Car.Description">Описание</label>
+                    <textarea asp-for="Car.Description" rows="3"></textarea>
+                </div>
+                <label class="check" style="max-width:320px">
+                    <input type="checkbox" name="Car.IsActive" value="true" checked="@Model.Car.IsActive" />
+                    <span>Показывать на сайте</span>
+                </label>
+                @* если флажок снят, браузер его не отправляет — тогда придёт значение false *@
+                <input type="hidden" name="Car.IsActive" value="false" />
+                <div class="toolbar mt-16">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <a class="btn btn-outline" asp-action="Cars">Отмена</a>
+                </div>
+            </div>
+            <div class="card card-body">
+                <h3>Внешний вид в каталоге</h3>
+                <div class="gallery" style="background:linear-gradient(180deg,#F1F5F9,#E2E8F0);border-radius:12px;padding:24px" id="preview">
+                    @CarArt.Svg(Model.Car.BodyType, Model.Car.Color)
+                </div>
+                <div class="field mt-16">
+                    <label asp-for="Car.Color">Цвет кузова</label>
+                    <input asp-for="Car.Color" type="color" id="color" />
+                </div>
+                <p class="muted small mb-0">Иллюстрация строится по типу кузова и цвету.</p>
+            </div>
+        </form>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        // предпросмотр цвета кузова без перезагрузки
+        document.getElementById("color").addEventListener("input", function () {
+            document.querySelectorAll("#preview path")[0].setAttribute("fill", this.value);
+        });
+    </script>
+}

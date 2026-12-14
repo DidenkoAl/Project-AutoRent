@@ -1,0 +1,72 @@
+@model Booking
+@{
+    ViewData["Title"] = "Бронирование " + Model.Code;
+    ViewData["HideFooter"] = true;
+    // допустимые переходы между статусами
+    string[] next = Model.Status switch
+    {
+        "Новая" => new[] { BookingStatus.Confirmed, BookingStatus.Cancelled },
+        "Подтверждена" => new[] { BookingStatus.Issued, BookingStatus.Cancelled },
+        "Выдана" => new[] { BookingStatus.Completed },
+        _ => Array.Empty<string>()
+    };
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <div class="breadcrumbs"><a asp-action="Bookings">Бронирования</a> / @Model.Code</div>
+        <div class="section-head">
+            <h1 class="mb-0">Бронирование @Model.Code</h1>
+            <span class="badge @BookingStatus.CssClass(Model.Status)" style="font-size:14px">@Model.Status</span>
+        </div>
+        <partial name="_Messages" />
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start">
+            <div class="card card-body">
+                <div class="summary-car">
+                    @CarArt.Svg(Model.CarBodyType, Model.CarColor)
+                    <div>
+                        <h3 class="mb-0">@Model.CarTitle</h3>
+                        <div class="muted">@Fmt.DateLong(Model.StartDate) — @Fmt.DateLong(Model.EndDate) · @Fmt.Days(Model.Days)</div>
+                    </div>
+                </div>
+                <table class="spec-table mt-16">
+                    <tr><td>Аренда</td><td>@Fmt.Money(Model.BasePrice)</td></tr>
+                    <tr><td>Скидка</td><td>@Model.DiscountPercent.ToString("0") %</td></tr>
+                    @foreach (var s in Model.Services)
+                    {
+                        <tr><td>@s.Name</td><td>@Fmt.Money(s.Price)</td></tr>
+                    }
+                    <tr><td><b>Итого</b></td><td style="font-size:20px">@Fmt.Money(Model.TotalPrice)</td></tr>
+                    <tr><td>Оформлено</td><td>@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td></tr>
+                    @if (!string.IsNullOrWhiteSpace(Model.Comment))
+                    {
+                        <tr><td>Комментарий клиента</td><td>@Model.Comment</td></tr>
+                    }
+                </table>
+            </div>
+            <div>
+                <div class="card card-body">
+                    <h3>Клиент</h3>
+                    <p class="mb-0"><b>@Model.ClientName</b></p>
+                    <p class="mb-0">@Fmt.Phone(Model.ClientPhone)</p>
+                    <p class="muted">@Model.ClientEmail</p>
+                </div>
+                <div class="card card-body mt-16">
+                    <h3>Изменить статус</h3>
+                    @if (next.Length == 0)
+                    {
+                        <p class="muted mb-0">Бронирование закрыто.</p>
+                    }
+                    @foreach (var st in next)
+                    {
+                        <form method="post" asp-action="SetStatus" style="margin-bottom:8px">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <input type="hidden" name="status" value="@st" />
+                            <button class="btn @(st == BookingStatus.Cancelled ? "btn-danger" : "btn-primary") btn-block">@st</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

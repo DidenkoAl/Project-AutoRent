@@ -1,0 +1,12 @@
+@{
+    int code = ViewBag.Code is int c ? c : 500;
+    ViewData["Title"] = code == 404 ? "Страница не найдена" : "Ошибка";
+}
+<div class="container">
+    <div class="card success-box mt-32">
+        <h1 style="font-size:64px;color:#CBD5E1">@code</h1>
+        <h2>@(code == 404 ? "Такой страницы нет" : "Что-то пошло не так")</h2>
+        <p class="muted">@(code == 404 ? "Возможно, автомобиль снят с публикации или ссылка устарела." : "Попробуйте повторить действие позже.")</p>
+        <a class="btn btn-primary" asp-controller="Cars" asp-action="Index">Перейти в каталог</a>
+    </div>
+</div>

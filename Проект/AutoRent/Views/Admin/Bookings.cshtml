@@ -1,0 +1,58 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "Бронирования";
+    ViewData["HideFooter"] = true;
+    string? current = ViewBag.Status as string;
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Бронирования</h1>
+        <partial name="_Messages" />
+        <div class="toolbar">
+            <div class="chips">
+                <a class="chip @(string.IsNullOrEmpty(current) ? "active" : "")" asp-action="Bookings">Все</a>
+                @foreach (var st in BookingStatus.All)
+                {
+                    <a class="chip @(current == st ? "active" : "")" asp-action="Bookings" asp-route-status="@st">@st</a>
+                }
+            </div>
+            <form method="get" asp-action="Bookings" style="margin-left:auto">
+                <input type="hidden" name="status" value="@current" />
+                <input type="text" name="q" value="@ViewBag.Query" placeholder="Код, клиент, телефон, автомобиль" />
+                <button class="btn btn-outline btn-sm" type="submit">Найти</button>
+            </form>
+        </div>
+        <div class="card" style="overflow-x:auto">
+            <table class="table">
+                <tr><th>Код</th><th>Автомобиль</th><th>Клиент</th><th>Период</th><th class="text-right">Сумма</th><th>Статус</th><th></th></tr>
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td class="nowrap"><a asp-action="BookingDetails" asp-route-id="@b.Id"><b>@b.Code</b></a></td>
+                        <td>@b.CarTitle</td>
+                        <td>@b.ClientName<br /><span class="muted small">@Fmt.Phone(b.ClientPhone)</span></td>
+                        <td class="nowrap">@Fmt.Date(b.StartDate) — @Fmt.Date(b.EndDate)<br /><span class="muted small">@Fmt.Days(b.Days)</span></td>
+                        <td class="text-right nowrap"><b>@Fmt.Money(b.TotalPrice)</b></td>
+                        <td><span class="badge @BookingStatus.CssClass(b.Status)">@b.Status</span></td>
+                        <td class="nowrap">
+                            @if (b.Status == BookingStatus.New)
+                            {
+                                <form method="post" asp-action="SetStatus" class="inline-form">
+                                    <input type="hidden" name="id" value="@b.Id" /><input type="hidden" name="status" value="@BookingStatus.Confirmed" />
+                                    <input type="hidden" name="returnTo" value="list" />
+                                    <button class="btn btn-primary btn-sm">Подтвердить</button>
+                                </form>
+                            }
+                            <a class="btn btn-outline btn-sm" asp-action="BookingDetails" asp-route-id="@b.Id">Открыть</a>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7" class="muted">Бронирований не найдено</td></tr>
+                }
+            </table>
+        </div>
+    </main>
+</div>

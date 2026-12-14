@@ -1,0 +1,96 @@
+@model CarDetailsViewModel
+@{
+    Car car = Model.Car;
+    ViewData["Title"] = car.Title;
+}
+<div class="container page-head">
+    <div class="breadcrumbs">
+        <a asp-controller="Home" asp-action="Index">Главная</a> /
+        <a asp-controller="Cars" asp-action="Index">Автомобили</a> /
+        <a asp-controller="Cars" asp-action="Index" asp-route-CategoryId="@car.CategoryId">@car.CategoryName</a> /
+        @car.Title
+    </div>
+    <h1>@car.Title <span class="muted" style="font-weight:500">@car.Year</span></h1>
+</div>
+
+<div class="container details">
+    <div>
+        <div class="gallery">@CarArt.Svg(car.BodyType, car.Color)</div>
+
+        <div class="card card-body mt-24">
+            <h2>Характеристики</h2>
+            <table class="spec-table">
+                <tr><td>Класс</td><td>@car.CategoryName</td></tr>
+                <tr><td>Год выпуска</td><td>@car.Year</td></tr>
+                <tr><td>Коробка передач</td><td>@car.Transmission</td></tr>
+                <tr><td>Топливо</td><td>@car.Fuel</td></tr>
+                <tr><td>Количество мест</td><td>@car.Seats</td></tr>
+                <tr><td>Залог</td><td>@Fmt.Money(car.Deposit)</td></tr>
+            </table>
+            <p class="mt-16 mb-0">@car.Description</p>
+        </div>
+
+        @if (Model.BusyPeriods.Count > 0)
+        {
+            <div class="card card-body mt-24">
+                <h3>Автомобиль уже забронирован</h3>
+                <div class="chips">
+                    @foreach (var p in Model.BusyPeriods)
+                    {
+                        <span class="chip">@Fmt.Date(p.Start) — @Fmt.Date(p.End)</span>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.Similar.Count > 0)
+        {
+            <h2 class="mt-32">Похожие автомобили</h2>
+            <div class="grid-3">
+                @foreach (var s in Model.Similar)
+                {
+                    <partial name="_CarCard" model="s" />
+                }
+            </div>
+        }
+    </div>
+
+    <aside class="card booking-widget">
+        <div class="big-price">@Fmt.Money(car.PricePerDay) <span class="muted" style="font-size:16px;font-weight:500">/ сутки</span></div>
+        <p class="muted small mt-0">Скидка 5 % от 3 суток, 10 % от 7 суток, 20 % от 30 суток</p>
+
+        <form method="get" asp-controller="Booking" asp-action="Create" id="quoteForm" data-car="@car.Id">
+            <input type="hidden" name="carId" value="@car.Id" />
+            <div class="form-grid">
+                <div class="field">
+                    <label for="start">Получение</label>
+                    <input type="date" id="start" name="start" value="@Fmt.Iso(Model.Start)" min="@Fmt.Iso(DateTime.Today)" />
+                </div>
+                <div class="field">
+                    <label for="end">Возврат</label>
+                    <input type="date" id="end" name="end" value="@Fmt.Iso(Model.End)" min="@Fmt.Iso(DateTime.Today.AddDays(1))" />
+                </div>
+            </div>
+
+            <div class="label" style="margin-bottom:8px">Дополнительные услуги</div>
+            @foreach (var s in Model.Services)
+            {
+                <label class="check">
+                    <input type="checkbox" name="services" value="@s.Id" />
+                    <span>@s.Name<br /><span class="muted small">@s.Description</span></span>
+                    <span class="price">@Fmt.Money(s.Price)@(s.IsDaily ? "/сут" : "")</span>
+                </label>
+            }
+
+            <div class="quote" id="quote">
+                <div class="muted small">Выберите даты — стоимость рассчитается автоматически</div>
+            </div>
+            <div class="availability" id="availability"></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg mt-16" id="bookBtn">Забронировать</button>
+        </form>
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="~/js/quote.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,122 @@
+@model BookingPageViewModel
+@{
+    ViewData["Title"] = "Бронирование " + Model.Car.Title;
+    BookingForm f = Model.Form;
+}
+<div class="container page-head">
+    <div class="breadcrumbs">
+        <a asp-controller="Home" asp-action="Index">Главная</a> /
+        <a asp-controller="Cars" asp-action="Details" asp-route-id="@Model.Car.Id">@Model.Car.Title</a> /
+        Бронирование
+    </div>
+    <h1>Оформление бронирования</h1>
+    <div class="stepper">
+        <div class="s on"><b>1</b>Автомобиль</div><div class="line"></div>
+        <div class="s on"><b>2</b>Данные и услуги</div><div class="line"></div>
+        <div class="s"><b>3</b>Подтверждение</div>
+    </div>
+</div>
+
+<form method="post" asp-action="Create" id="quoteForm" data-car="@Model.Car.Id" class="container booking-layout">
+    <input type="hidden" asp-for="Form.CarId" />
+    <div>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="card card-body">
+            <h2>Даты аренды</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="Form.Start"></label>
+                    <input asp-for="Form.Start" type="date" value="@Fmt.Iso(f.Start)" min="@Fmt.Iso(DateTime.Today)" />
+                    <span asp-validation-for="Form.Start" class="field-validation-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.End"></label>
+                    <input asp-for="Form.End" type="date" value="@Fmt.Iso(f.End)" min="@Fmt.Iso(DateTime.Today.AddDays(1))" />
+                    <span asp-validation-for="Form.End" class="field-validation-error"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-body mt-24">
+            <h2>Данные водителя</h2>
+            <div class="field">
+                <label asp-for="Form.FullName"></label>
+                <input asp-for="Form.FullName" type="text" placeholder="Иванов Иван Иванович" autocomplete="name" />
+                <span asp-validation-for="Form.FullName" class="field-validation-error"></span>
+            </div>
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="Form.Phone"></label>
+                    <input asp-for="Form.Phone" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" />
+                    <span asp-validation-for="Form.Phone" class="field-validation-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.Email"></label>
+                    <input asp-for="Form.Email" type="email" placeholder="name@example.ru" autocomplete="email" />
+                    <span asp-validation-for="Form.Email" class="field-validation-error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Form.DriverLicense"></label>
+                <input asp-for="Form.DriverLicense" type="text" placeholder="77 12 345678" />
+                <span asp-validation-for="Form.DriverLicense" class="field-validation-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Form.Comment"></label>
+                <textarea asp-for="Form.Comment" rows="3" placeholder="Например: нужна доставка к 10:00"></textarea>
+            </div>
+        </div>
+
+        <div class="card card-body mt-24">
+            <h2>Дополнительные услуги</h2>
+            @foreach (var s in Model.Services)
+            {
+                <label class="check">
+                    <input type="checkbox" name="Form.ServiceIds" value="@s.Id" checked="@f.ServiceIds.Contains(s.Id)" />
+                    <span>@s.Name<br /><span class="muted small">@s.Description</span></span>
+                    <span class="price">@Fmt.Money(s.Price)@(s.IsDaily ? " / сут" : " разово")</span>
+                </label>
+            }
+        </div>
+    </div>
+
+    <aside class="card booking-widget">
+        <div class="summary-car">
+            @CarArt.Svg(Model.Car.BodyType, Model.Car.Color)
+            <div>
+                <div style="font-weight:800;font-size:18px">@Model.Car.Title</div>
+                <div class="muted small">@Model.Car.CategoryName · @Model.Car.Transmission · @Fmt.Seats(Model.Car.Seats)</div>
+            </div>
+        </div>
+        <div class="quote" id="quote">
+            @if (Model.Quote != null)
+            {
+                var q = Model.Quote;
+                <div class="row"><span>@Fmt.Money(q.PricePerDay) × @Fmt.Days(q.Days)</span><span>@Fmt.Money(q.BasePrice)</span></div>
+                @if (q.DiscountAmount > 0)
+                {
+                    <div class="row discount"><span>Скидка @q.DiscountPercent.ToString("0") %</span><span>−@Fmt.Money(q.DiscountAmount)</span></div>
+                }
+                @if (q.ServicesPrice > 0)
+                {
+                    <div class="row"><span>Дополнительные услуги</span><span>@Fmt.Money(q.ServicesPrice)</span></div>
+                }
+                <div class="row total"><span>Итого</span><span>@Fmt.Money(q.TotalPrice)</span></div>
+                <div class="row muted small"><span>Залог (возвращается)</span><span>@Fmt.Money(q.Deposit)</span></div>
+            }
+        </div>
+        <div class="availability" id="availability"></div>
+        <label class="check mt-16" style="border:none;padding:0">
+            <input type="checkbox" name="Form.AcceptTerms" value="true" checked="@f.AcceptTerms" />
+            <span class="small">Согласен с <a asp-controller="Home" asp-action="Terms" target="_blank">условиями аренды</a> и обработкой персональных данных</span>
+        </label>
+        <span asp-validation-for="Form.AcceptTerms" class="field-validation-error"></span>
+        <button type="submit" class="btn btn-primary btn-block btn-lg mt-16" id="bookBtn">Подтвердить бронирование</button>
+        <p class="muted small" style="text-align:center">Оплата при получении автомобиля</p>
+    </aside>
+</form>
+
+@section Scripts {
+    <script src="~/js/quote.js" asp-append-version="true"></script>
+}

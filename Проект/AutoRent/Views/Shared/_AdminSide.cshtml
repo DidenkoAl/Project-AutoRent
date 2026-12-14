@@ -1,0 +1,13 @@
+@{
+    string action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string On(params string[] actions) => actions.Contains(action) ? "active" : "";
+}
+<aside class="admin-side">
+    <div class="title">Управление</div>
+    <a class="@On("Index")" asp-controller="Admin" asp-action="Index">▦ Сводка</a>
+    <a class="@On("Bookings", "BookingDetails")" asp-controller="Admin" asp-action="Bookings">☰ Бронирования</a>
+    <a class="@On("Cars", "CarCreate", "CarEdit", "CarSave")" asp-controller="Admin" asp-action="Cars">⛟ Автопарк</a>
+    <a class="@On("Clients")" asp-controller="Admin" asp-action="Clients">☺ Клиенты</a>
+    <div class="title" style="margin-top:24px">Сайт</div>
+    <a asp-controller="Home" asp-action="Index">↗ Открыть сайт</a>
+</aside>

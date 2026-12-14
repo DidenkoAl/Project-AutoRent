@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Условия аренды";
+}
+<div class="container page-head">
+    <div class="breadcrumbs"><a asp-controller="Home" asp-action="Index">Главная</a> / Условия аренды</div>
+    <h1>Условия аренды</h1>
+</div>
+<div class="container">
+    <div class="grid-3">
+        <div class="card card-body">
+            <h3>Требования к водителю</h3>
+            <ul class="muted">
+                <li>Возраст от 21 года</li>
+                <li>Водительский стаж от 2 лет</li>
+                <li>Паспорт РФ и водительское удостоверение категории B</li>
+            </ul>
+        </div>
+        <div class="card card-body">
+            <h3>Стоимость и скидки</h3>
+            <ul class="muted">
+                <li>Оплата за сутки (24 часа)</li>
+                <li>От 3 суток — скидка 5 %</li>
+                <li>От 7 суток — скидка 10 %</li>
+                <li>От 30 суток — скидка 20 %</li>
+            </ul>
+        </div>
+        <div class="card card-body">
+            <h3>Залог</h3>
+            <ul class="muted">
+                <li>Залог блокируется на карте при выдаче</li>
+                <li>Возвращается в течение 3 рабочих дней</li>
+                <li>Размер залога указан в карточке автомобиля</li>
+            </ul>
+        </div>
+        <div class="card card-body">
+            <h3>Топливо и пробег</h3>
+            <ul class="muted">
+                <li>Автомобиль выдаётся с полным баком</li>
+                <li>Возврат — с тем же уровнем топлива</li>
+                <li>Пробег — до 300 км в сутки</li>
+            </ul>
+        </div>
+        <div class="card card-body">
+            <h3>Отмена брони</h3>
+            <ul class="muted">
+                <li>Бесплатно до момента выдачи автомобиля</li>
+                <li>Отменить можно в разделе «Мои бронирования»</li>
+            </ul>
+        </div>
+        <div class="card card-body">
+            <h3>Страхование</h3>
+            <ul class="muted">
+                <li>ОСАГО включено в стоимость</li>
+                <li>Полное КАСКО без франшизы — дополнительная услуга</li>
+            </ul>
+        </div>
+    </div>
+</div>

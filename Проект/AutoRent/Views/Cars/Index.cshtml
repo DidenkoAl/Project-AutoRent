@@ -1,0 +1,115 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Каталог автомобилей";
+    CarFilter f = Model.Filter;
+    string? start = f.Start.HasValue ? Fmt.Iso(f.Start.Value) : null;
+    string? end = f.End.HasValue ? Fmt.Iso(f.End.Value) : null;
+    ViewData["Start"] = start;
+    ViewData["End"] = end;
+}
+<div class="container page-head">
+    <div class="breadcrumbs"><a asp-controller="Home" asp-action="Index">Главная</a> / Автомобили</div>
+    <h1>Каталог автомобилей</h1>
+</div>
+
+<div class="container catalog">
+    <aside class="card filters">
+        <h3>Фильтры</h3>
+        <form method="get" asp-action="Index" id="filterForm">
+            <div class="field">
+                <label for="Search">Марка или модель</label>
+                <input type="text" id="Search" name="Search" value="@f.Search" placeholder="например, Camry" />
+            </div>
+            <div class="field">
+                <label for="Start">Дата получения</label>
+                <input type="date" id="Start" name="Start" value="@start" min="@Fmt.Iso(DateTime.Today)" />
+            </div>
+            <div class="field">
+                <label for="End">Дата возврата</label>
+                <input type="date" id="End" name="End" value="@end" min="@Fmt.Iso(DateTime.Today.AddDays(1))" />
+            </div>
+            <div class="field">
+                <label for="CategoryId">Класс</label>
+                <select id="CategoryId" name="CategoryId">
+                    <option value="">Все классы</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Id" selected="@(f.CategoryId == c.Id)">@c.Name (@c.CarsCount)</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="Transmission">Коробка передач</label>
+                <select id="Transmission" name="Transmission">
+                    <option value="">Любая</option>
+                    <option value="АКПП" selected="@(f.Transmission == "АКПП")">Автомат (АКПП)</option>
+                    <option value="МКПП" selected="@(f.Transmission == "МКПП")">Механика (МКПП)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="Fuel">Топливо</label>
+                <select id="Fuel" name="Fuel">
+                    <option value="">Любое</option>
+                    @foreach (var fuel in CarFormViewModel.Fuels)
+                    {
+                        <option value="@fuel" selected="@(f.Fuel == fuel)">@fuel</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="MinSeats">Мест не менее</label>
+                <select id="MinSeats" name="MinSeats">
+                    <option value="">Любое количество</option>
+                    <option value="5" selected="@(f.MinSeats == 5)">5</option>
+                    <option value="7" selected="@(f.MinSeats == 7)">7</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="MaxPrice">Цена до, ₽ / сутки</label>
+                <input type="number" id="MaxPrice" name="MaxPrice" min="0" step="500" value="@(f.MaxPrice.HasValue ? ((int)f.MaxPrice.Value).ToString() : "")" placeholder="без ограничения" />
+            </div>
+            <input type="hidden" name="Sort" value="@f.Sort" />
+            <button type="submit" class="btn btn-primary btn-block">Показать</button>
+            <a class="btn btn-outline btn-block mt-16" asp-action="Index">Сбросить</a>
+        </form>
+    </aside>
+
+    <div>
+        <div class="results-bar">
+            <div>
+                <b>Найдено: @Model.Cars.Count</b>
+                @if (Model.DatesSelected)
+                {
+                    <span class="muted"> · свободны с @Fmt.Date(f.Start!.Value) по @Fmt.Date(f.End!.Value)</span>
+                }
+            </div>
+            <div class="chips">
+                @foreach (var s in new[] { ("price", "Сначала дешёвые"), ("price_desc", "Сначала дорогие"), ("year", "Новее"), ("name", "По названию") })
+                {
+                    <a class="chip @(f.Sort == s.Item1 ? "active" : "")"
+                       asp-action="Index" asp-route-Sort="@s.Item1" asp-route-CategoryId="@f.CategoryId"
+                       asp-route-Transmission="@f.Transmission" asp-route-Fuel="@f.Fuel" asp-route-MinSeats="@f.MinSeats"
+                       asp-route-MaxPrice="@f.MaxPrice" asp-route-Start="@start" asp-route-End="@end" asp-route-Search="@f.Search">@s.Item2</a>
+                }
+            </div>
+        </div>
+
+        @if (Model.Cars.Count == 0)
+        {
+            <div class="card empty">
+                <h3>Ничего не найдено</h3>
+                <p class="muted">Попробуйте изменить даты или ослабить фильтры.</p>
+                <a class="btn btn-outline" asp-action="Index">Сбросить фильтры</a>
+            </div>
+        }
+        else
+        {
+            <div class="grid-3">
+                @foreach (var car in Model.Cars)
+                {
+                    <partial name="_CarCard" model="car" view-data="ViewData" />
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,69 @@
+@model List<Car>
+@{
+    ViewData["Title"] = "Автопарк";
+    ViewData["HideFooter"] = true;
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <div class="section-head">
+            <h1 class="mb-0">Автопарк</h1>
+            <a class="btn btn-primary" asp-action="CarCreate">+ Добавить автомобиль</a>
+        </div>
+        <partial name="_Messages" />
+        <div class="card" style="overflow-x:auto">
+            <table class="table">
+                <tr><th></th><th>Автомобиль</th><th>Класс</th><th>Год</th><th>КПП / топливо</th><th class="text-right">Цена в сутки</th><th>Статус</th><th></th></tr>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="mini-car">@CarArt.Svg(c.BodyType, c.Color)</td>
+                        <td><b>@c.Title</b></td>
+                        <td>@c.CategoryName</td>
+                        <td>@c.Year</td>
+                        <td>@c.Transmission · @c.Fuel</td>
+                        <td class="text-right nowrap"><b>@Fmt.Money(c.PricePerDay)</b></td>
+                        <td>@if (c.IsActive) { <span class="badge badge-completed">На сайте</span> } else { <span class="badge badge-cancelled">Скрыт</span> }</td>
+                        <td class="nowrap">
+                            <a class="btn btn-outline btn-sm" asp-action="CarEdit" asp-route-id="@c.Id">Изменить</a>
+                            <form method="post" asp-action="CarDelete" asp-route-id="@c.Id" class="inline-form"
+                                  onsubmit="return confirm('Удалить @(c.Title)?');">
+                                <button class="btn btn-danger btn-sm">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <h2 class="mt-32">Классы автомобилей</h2>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start">
+            <div class="card">
+                <table class="table">
+                    <tr><th>Класс</th><th>Описание</th><th>Авто</th><th></th></tr>
+                    @foreach (var cat in categories)
+                    {
+                        <tr>
+                            <td><b>@cat.Name</b></td>
+                            <td class="muted small">@cat.Description</td>
+                            <td>@cat.CarsCount</td>
+                            <td>
+                                <form method="post" asp-action="CategoryDelete" asp-route-id="@cat.Id" class="inline-form"
+                                      onsubmit="return confirm('Удалить класс @(cat.Name)?');">
+                                    <button class="btn btn-danger btn-sm">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <form method="post" asp-action="CategoryAdd" class="card card-body">
+                <h3>Новый класс</h3>
+                <div class="field"><label for="name">Название</label><input type="text" id="name" name="name" /></div>
+                <div class="field"><label for="description">Описание</label><input type="text" id="description" name="description" /></div>
+                <button class="btn btn-primary">Добавить класс</button>
+            </form>
+        </div>
+    </main>
+</div>

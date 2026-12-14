@@ -1,0 +1,55 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Сводка";
+    ViewData["HideFooter"] = true;
+    var s = Model.Stats;
+    int maxCat = s.ByCategory.Count == 0 ? 1 : Math.Max(1, s.ByCategory.Max(c => c.Count));
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Сводка</h1>
+        <p class="muted">Сегодня @Fmt.DateLong(DateTime.Today)</p>
+        <div class="stats">
+            <div class="card stat"><div class="v">@s.BookingsNew</div><div class="k">Новые заявки</div></div>
+            <div class="card stat"><div class="v">@s.BookingsActive</div><div class="k">Подтверждено и выдано</div></div>
+            <div class="card stat"><div class="v">@s.CarsBusyToday / @s.CarsTotal</div><div class="k">Автомобилей в аренде сегодня</div></div>
+            <div class="card stat"><div class="v">@Fmt.Money(s.RevenueMonth)</div><div class="k">Выручка за месяц</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start">
+            <div class="card">
+                <div class="card-body" style="display:flex;justify-content:space-between;align-items:center">
+                    <h3 class="mb-0">Ближайшие выдачи и возвраты (14 дней)</h3>
+                    <a asp-action="Bookings">Все бронирования →</a>
+                </div>
+                <table class="table">
+                    <tr><th>Код</th><th>Автомобиль</th><th>Клиент</th><th>Даты</th><th>Статус</th></tr>
+                    @foreach (var b in Model.Upcoming)
+                    {
+                        <tr>
+                            <td><a asp-action="BookingDetails" asp-route-id="@b.Id">@b.Code</a></td>
+                            <td>@b.CarTitle</td>
+                            <td>@b.ClientName<br /><span class="muted small">@Fmt.Phone(b.ClientPhone)</span></td>
+                            <td class="nowrap">@Fmt.Date(b.StartDate) — @Fmt.Date(b.EndDate)</td>
+                            <td><span class="badge @BookingStatus.CssClass(b.Status)">@b.Status</span></td>
+                        </tr>
+                    }
+                    @if (Model.Upcoming.Count == 0)
+                    {
+                        <tr><td colspan="5" class="muted">Нет бронирований на ближайшие дни</td></tr>
+                    }
+                </table>
+            </div>
+            <div class="card card-body">
+                <h3>Бронирования по классам</h3>
+                @foreach (var c in s.ByCategory)
+                {
+                    <div style="margin:12px 0 4px;display:flex;justify-content:space-between"><span>@c.Category</span><b>@c.Count</b></div>
+                    <div class="bar"><span style="width:@(c.Count * 100 / maxCat)%"></span></div>
+                }
+                <p class="muted small mt-24 mb-0">Клиентов в базе: <b>@s.ClientsTotal</b></p>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,94 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Аренда автомобилей в Москве";
+}
+<section class="hero">
+    <div class="container">
+        <div>
+            <span class="badge" style="background:rgba(255,255,255,.12);color:#E0E7FF">Онлайн-бронирование за 2 минуты</span>
+            <h1 class="mt-16">Аренда автомобилей без лишних хлопот</h1>
+            <p class="lead">Выберите автомобиль, укажите даты и дополнительные услуги — стоимость рассчитывается сразу, а бронь подтверждается в течение 15 минут.</p>
+            <div class="hero-badges">
+                <div><b>@(Model.Categories.Sum(c => c.CarsCount))</b> автомобилей</div>
+                <div><b>от @(Fmt.Money(Model.Categories.Where(c => c.MinPrice > 0).Select(c => c.MinPrice).DefaultIfEmpty(0m).Min()))</b> в сутки</div>
+                <div><b>−20 %</b> при аренде от 30 дней</div>
+            </div>
+        </div>
+        <div class="hero-art">@CarArt.Svg("suv", "#F8FAFC")</div>
+    </div>
+</section>
+
+<div class="container">
+    <form class="search-card" method="get" asp-controller="Cars" asp-action="Index">
+        <div class="field">
+            <label for="CategoryId">Класс автомобиля</label>
+            <select id="CategoryId" name="CategoryId">
+                <option value="">Любой класс</option>
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label for="Start">Дата получения</label>
+            <input type="date" id="Start" name="Start" value="@Fmt.Iso(Model.Start)" min="@Fmt.Iso(DateTime.Today)" />
+        </div>
+        <div class="field">
+            <label for="End">Дата возврата</label>
+            <input type="date" id="End" name="End" value="@Fmt.Iso(Model.End)" min="@Fmt.Iso(DateTime.Today.AddDays(1))" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Найти автомобиль</button>
+    </form>
+</div>
+
+<section>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2>Классы автомобилей</h2>
+                <p class="muted mb-0">От экономичных седанов до семиместных минивэнов</p>
+            </div>
+            <a asp-controller="Cars" asp-action="Index">Весь автопарк →</a>
+        </div>
+        <div class="grid-5">
+            @foreach (var c in Model.Categories)
+            {
+                <a class="card category-tile" asp-controller="Cars" asp-action="Index" asp-route-CategoryId="@c.Id">
+                    <div class="name">@c.Name</div>
+                    <div class="muted small">@c.CarsCount авт.</div>
+                    <div class="from">от @Fmt.Money(c.MinPrice)</div>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2>Популярные автомобили</h2>
+                <p class="muted mb-0">Чаще всего выбирают наши клиенты</p>
+            </div>
+            <a asp-controller="Cars" asp-action="Index">Смотреть все →</a>
+        </div>
+        <div class="grid-3">
+            @foreach (var car in Model.Popular)
+            {
+                <partial name="_CarCard" model="car" />
+            }
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>Как арендовать автомобиль</h2>
+        <div class="grid-3 mt-16">
+            <div class="card step"><div class="num">1</div><h3>Выберите автомобиль</h3><p class="muted mb-0">Фильтры по классу, коробке передач, топливу и цене. Свободные на ваши даты машины показываются сразу.</p></div>
+            <div class="card step"><div class="num">2</div><h3>Оформите бронь</h3><p class="muted mb-0">Укажите даты, контакты и дополнительные услуги. Стоимость со скидкой рассчитывается автоматически.</p></div>
+            <div class="card step"><div class="num">3</div><h3>Получите автомобиль</h3><p class="muted mb-0">Мы подтвердим бронь по телефону. Возьмите паспорт и водительское удостоверение — и в путь.</p></div>
+        </div>
+    </div>
+</section>

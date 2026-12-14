@@ -1,0 +1,28 @@
+@model Car
+@{
+    // даты поиска передаются дальше в карточку автомобиля
+    string? start = ViewData["Start"] as string;
+    string? end = ViewData["End"] as string;
+}
+<div class="card car-card">
+    <div class="art">
+        <span class="badge tag">@Model.CategoryName</span>
+        @CarArt.Svg(Model.BodyType, Model.Color)
+    </div>
+    <div class="card-body">
+        <div>
+            <div class="title">@Model.Title</div>
+            <div class="muted small">@Model.Year г. · @Model.Fuel</div>
+        </div>
+        <div class="specs">
+            <span class="spec">@Model.Transmission</span>
+            <span class="spec">@Fmt.Seats(Model.Seats)</span>
+            <span class="spec">Залог @Fmt.Money(Model.Deposit)</span>
+        </div>
+        <div class="price-row">
+            <div class="price">@Fmt.Money(Model.PricePerDay) <small>/ сутки</small></div>
+            <a class="btn btn-primary btn-sm" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.Id"
+               asp-route-start="@start" asp-route-end="@end">Выбрать</a>
+        </div>
+    </div>
+</div>

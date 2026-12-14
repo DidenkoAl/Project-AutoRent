@@ -1,0 +1,25 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Вход для сотрудников";
+}
+<div class="container" style="max-width:440px">
+    <div class="card card-body mt-32">
+        <h1 style="font-size:26px">Вход для сотрудников</h1>
+        <p class="muted">Панель администратора: бронирования, автопарк и клиенты.</p>
+        <form method="post" asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div class="field">
+                <label asp-for="Login"></label>
+                <input asp-for="Login" type="text" autocomplete="username" />
+                <span asp-validation-for="Login" class="field-validation-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-validation-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        </form>
+    </div>
+</div>

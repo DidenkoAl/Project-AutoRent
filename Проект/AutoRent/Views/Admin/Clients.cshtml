@@ -1,0 +1,27 @@
+@model List<Client>
+@{
+    ViewData["Title"] = "Клиенты";
+    ViewData["HideFooter"] = true;
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Клиенты</h1>
+        <div class="card" style="overflow-x:auto">
+            <table class="table">
+                <tr><th>ФИО</th><th>Телефон</th><th>E-mail</th><th>Вод. удостоверение</th><th>Бронирований</th><th>С нами с</th></tr>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><b>@c.FullName</b></td>
+                        <td class="nowrap">@Fmt.Phone(c.Phone)</td>
+                        <td>@c.Email</td>
+                        <td>@c.DriverLicense</td>
+                        <td><a asp-action="Bookings" asp-route-q="@c.Phone">@c.BookingsCount</a></td>
+                        <td>@Fmt.Date(c.CreatedAt)</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </main>
+</div>
