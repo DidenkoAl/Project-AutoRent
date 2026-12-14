@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Намеренно ошибочный документ для проверки валидатора:
+     1) нет элемента examiner; 2) оценка 7 вне диапазона 2..5;
+     3) дата в неверном формате; 4) повторяющийся id записи -->
+<gradeReport id="120851">
+  <date>2008/06/10</date>
+  <subject>Computer Science Fundamentals</subject>
+  <gradeList>
+    <gradeRecord id="1">
+      <student>Ivanov</student>
+      <grade>7</grade>
+    </gradeRecord>
+    <gradeRecord id="1">
+      <student>Petrov</student>
+      <grade>3</grade>
+    </gradeRecord>
+  </gradeList>
+</gradeReport>

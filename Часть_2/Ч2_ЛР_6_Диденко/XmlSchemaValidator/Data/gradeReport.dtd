@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD-схема экзаменационной ведомости (ЛР 6, часть 2). Диденко А. Д., 241-363 -->
+
+<!-- корневой элемент: дата, дисциплина, экзаменатор и список оценок строго в этом порядке -->
+<!ELEMENT gradeReport (date, subject, examiner, gradeList)>
+<!ATTLIST gradeReport id CDATA #REQUIRED>
+
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT subject (#PCDATA)>
+<!ELEMENT examiner (#PCDATA)>
+
+<!-- в ведомости должна быть хотя бы одна запись -->
+<!ELEMENT gradeList (gradeRecord+)>
+
+<!ELEMENT gradeRecord (student, grade)>
+<!-- тип ID в DTD не допускает значений, начинающихся с цифры ("1"),
+     поэтому номер записи описан как NMTOKEN (строка из цифр/букв без пробелов) -->
+<!ATTLIST gradeRecord id NMTOKEN #REQUIRED>
+
+<!ELEMENT student (#PCDATA)>
+<!ELEMENT grade (#PCDATA)>

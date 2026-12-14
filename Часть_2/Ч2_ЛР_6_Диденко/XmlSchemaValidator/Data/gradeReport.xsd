@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML Schema экзаменационной ведомости (ЛР 6, часть 2). Диденко А. Д., 241-363 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- Простые типы с ограничениями (restriction) -->
+
+  <!-- дата в формате ДД-ММ-ГГГГ, например 10-06-2008 -->
+  <xs:simpleType name="dateType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- оценка — целое число от 2 до 5 -->
+  <xs:simpleType name="gradeType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="2"/>
+      <xs:maxInclusive value="5"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- непустая строка (фамилия, дисциплина, экзаменатор) -->
+  <xs:simpleType name="nonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Сложные типы -->
+
+  <!-- запись ведомости: студент и оценка, атрибут id -->
+  <xs:complexType name="gradeRecordType">
+    <xs:sequence>
+      <xs:element name="student" type="nonEmptyString"/>
+      <xs:element name="grade" type="gradeType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <!-- список записей: от одной и более -->
+  <xs:complexType name="gradeListType">
+    <xs:sequence>
+      <xs:element name="gradeRecord" type="gradeRecordType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Корневой элемент -->
+  <xs:element name="gradeReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="date" type="dateType"/>
+        <xs:element name="subject" type="nonEmptyString"/>
+        <xs:element name="examiner" type="nonEmptyString"/>
+        <xs:element name="gradeList" type="gradeListType"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+    <!-- номера записей в ведомости не должны повторяться -->
+    <xs:unique name="uniqueRecordId">
+      <xs:selector xpath="gradeList/gradeRecord"/>
+      <xs:field xpath="@id"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>
