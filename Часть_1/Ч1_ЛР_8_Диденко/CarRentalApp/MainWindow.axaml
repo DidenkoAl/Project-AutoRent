@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarRentalApp.MainWindow"
+        Title="Прокат автомобилей" Width="560" Height="360"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- главное меню приложения -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem x:Name="MenuCar" Header="Автомобили" Click="Car_OnClick" />
+            <MenuItem x:Name="MenuCategory" Header="Классы автомобилей" Click="Category_OnClick" />
+        </Menu>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
+            <TextBlock Text="Прокат автомобилей" FontSize="26" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Text="Учёт автопарка: автомобили и классы автомобилей" Foreground="Gray" HorizontalAlignment="Center" />
+            <TextBlock Text="Диденко А. Д., группа 241-363" Foreground="Gray" FontSize="12" HorizontalAlignment="Center" />
+        </StackPanel>
+    </DockPanel>
+</Window>
