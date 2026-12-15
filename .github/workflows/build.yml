@@ -64,3 +64,53 @@ jobs:
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
               commit -qm "Снимки экрана AutoRent ($(date -u '+%Y-%m-%d %H:%M') UTC)"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" screenshots
+
+  deploy-bundle:
+    name: Сборка для сервера (Docker)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Публикация приложения
+        run: |
+          mkdir -p bundle
+          cp deploy/Dockerfile deploy/compose.yaml deploy/.dockerignore deploy/README.md deploy/*.sh bundle/
+          dotnet publish Проект/AutoRent/AutoRent.csproj -c Release -o bundle/app
+          rm -f bundle/app/appsettings.Development.json
+          echo "$GITHUB_SHA" > bundle/SOURCE_COMMIT
+          du -sh bundle/app
+      - name: Проверка образа так же, как на сервере (compose, /health, сеть прокси)
+        run: |
+          mkdir -p /tmp/ar/releases
+          cp -r bundle /tmp/ar/releases/ci
+          echo "Admin__Password=ci-check-pass" > /tmp/ar/.env
+          cd /tmp/ar/releases/ci
+          export AUTORENT_TAG=ci
+          docker compose -p autorent -f compose.yaml build --pull
+          docker compose -p autorent -f compose.yaml up -d --no-build
+          for i in $(seq 1 40); do s=$(docker inspect -f '{{.State.Health.Status}}' autorent-web-1); echo "$i $s"; [ "$s" = healthy ] && break; sleep 3; done
+          docker run --rm --network autorent_proxy curlimages/curl:latest -fsS http://autorent-app:8080/health; echo
+          docker run --rm --network autorent_proxy curlimages/curl:latest -fsS -H 'X-Forwarded-Proto: https' http://autorent-app:8080/ | grep -q '<title>'
+          docker run --rm --network autorent_proxy curlimages/curl:latest -fsS -o /dev/null -w 'login %{http_code}\n' http://autorent-app:8080/Account/Login
+          docker logs autorent-web-1 2>&1 | tail -n 20
+          docker stats --no-stream --format 'mem {{.MemUsage}}' autorent-web-1
+          [ "$s" = healthy ]
+          docker compose -p autorent -f compose.yaml down -v
+      - name: Проверка Dockerfile проекта (полная сборка в контейнере)
+        run: docker build -q -t autorent-full:ci Проект/AutoRent
+      - name: Сборка в ветку deploy
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd bundle
+          git init -q -b deploy
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+              commit -qm "AutoRent для сервера: сборка ${GITHUB_SHA::7} ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" deploy

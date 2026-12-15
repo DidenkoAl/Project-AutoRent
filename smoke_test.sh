@@ -184,6 +184,7 @@ get_not() {   # описание адрес текст
 if start Проект/AutoRent 5200; then
     B=http://localhost:5200
     get "AutoRent: главная" $B/ "AutoRent"
+    get "AutoRent: /health — приложение и база данных" $B/health '"status":"ok"'
     get "AutoRent: каталог" $B/Cars
     get "AutoRent: фильтр по датам" "$B/Cars?Start=$S&End=$E&Sort=price"
     get "AutoRent: карточка автомобиля" "$B/Cars/Details/5?start=$S&end=$E"

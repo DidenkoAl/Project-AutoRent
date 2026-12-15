@@ -1,0 +1,35 @@
+# AutoRent на сервере: отдельный проект Compose «autorent».
+# Ресурсы: контейнер autorent-web-1, сеть autorent_proxy, том autorent_data, образ autorent-web:<коммит>.
+# Порты наружу не публикуются: сайт доступен только через общий обратный прокси (Caddy),
+# подключённый к сети autorent_proxy, по имени autorent-app:8080.
+# Секреты (пароль первого администратора) — в файле ~/autorent/.env на сервере, не в репозитории.
+name: autorent
+
+services:
+  web:
+    build:
+      context: .
+    image: autorent-web:${AUTORENT_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    environment:
+      DOTNET_gcServer: "0"
+    volumes:
+      - data:/app/App_Data
+    networks:
+      proxy:
+        aliases:
+          - autorent-app
+    mem_limit: 320m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  proxy: {}
+
+volumes:
+  data: {}
