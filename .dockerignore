@@ -1,0 +1,5 @@
+.git
+*.md
+*.sh
+*.caddy
+SOURCE_COMMIT
