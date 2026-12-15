@@ -1,0 +1,84 @@
+@model MaintenanceViewModel
+@{
+    ViewData["Title"] = "Обслуживание";
+    ViewData["HideFooter"] = true;
+    DateTime today = DateTime.Today;
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Обслуживание автомобилей</h1>
+        <p class="muted">Пока автомобиль на ТО или в ремонте, он не показывается в каталоге на эти даты и не бронируется.</p>
+        <partial name="_Messages" />
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start">
+            <div class="card" style="overflow-x:auto">
+                <table class="table">
+                    <tr><th></th><th>Автомобиль</th><th>Работы</th><th>Даты</th><th>Кто поставил</th><th></th></tr>
+                    @foreach (var m in Model.Records)
+                    {
+                        bool past = m.EndDate < today;
+                        bool now = m.StartDate <= today && m.EndDate > today;
+                        <tr style="@(past ? "opacity:.6" : "")">
+                            <td class="mini-car">@CarArt.Svg(m.CarBodyType, m.CarColor)</td>
+                            <td><b>@m.CarTitle</b></td>
+                            <td>@m.Kind<br /><span class="muted small">@m.Comment</span></td>
+                            <td class="nowrap">
+                                @Fmt.Date(m.StartDate) — @Fmt.Date(m.EndDate)<br />
+                                @if (now) { <span class="badge badge-issued">Сейчас</span> }
+                                else if (past) { <span class="badge badge-completed">Завершено</span> }
+                                else { <span class="badge badge-confirmed">Запланировано</span> }
+                            </td>
+                            <td class="muted small">@(string.IsNullOrEmpty(m.EmployeeName) ? "—" : m.EmployeeName)</td>
+                            <td>
+                                @if (!past)
+                                {
+                                    <form method="post" asp-action="MaintenanceDelete" asp-route-id="@m.Id" class="inline-form"
+                                          onsubmit="return confirm('Удалить запись об обслуживании?');">
+                                        <button class="btn btn-outline btn-sm">Отменить</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <form method="post" asp-action="MaintenanceAdd" class="card card-body">
+                <h3>Поставить на обслуживание</h3>
+                <div class="field">
+                    <label asp-for="Form.CarId">Автомобиль</label>
+                    <select asp-for="Form.CarId">
+                        @foreach (var c in Model.Cars)
+                        {
+                            <option value="@c.Id">@c.Title (@c.Year)</option>
+                        }
+                    </select>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.Kind">Вид работ</label>
+                    <select asp-for="Form.Kind">
+                        @foreach (var k in MaintenanceRecord.Kinds)
+                        {
+                            <option value="@k">@k</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label asp-for="Form.Start">С</label>
+                        <input asp-for="Form.Start" type="date" value="@Fmt.Iso(Model.Form.Start)" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Form.End">По (не включая)</label>
+                        <input asp-for="Form.End" type="date" value="@Fmt.Iso(Model.Form.End)" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.Comment">Комментарий</label>
+                    <input asp-for="Form.Comment" type="text" maxlength="300" placeholder="Например: ТО-2, замена масла" />
+                </div>
+                <button class="btn btn-primary">Сохранить</button>
+                <p class="muted small mb-0 mt-16">Если на эти даты есть бронирования, запись не будет создана — система покажет их коды.</p>
+            </form>
+        </div>
+    </main>
+</div>

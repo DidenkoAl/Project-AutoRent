@@ -7,7 +7,14 @@
     <a class="@On("Index")" asp-controller="Admin" asp-action="Index"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Сводка</a>
     <a class="@On("Bookings", "BookingDetails")" asp-controller="Admin" asp-action="Bookings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>Бронирования</a>
     <a class="@On("Cars", "CarCreate", "CarEdit", "CarSave")" asp-controller="Admin" asp-action="Cars"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2.5-5h13l2.5 5v4H3z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M5 12h14"/></svg>Автопарк</a>
+    <a class="@On("Maintenance")" asp-controller="Admin" asp-action="Maintenance"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.7-.7-2.5 2.7-2.3z"/></svg>Обслуживание</a>
     <a class="@On("Clients")" asp-controller="Admin" asp-action="Clients"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Клиенты</a>
+    <a class="@On("Directories")" asp-controller="Admin" asp-action="Directories"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Справочники</a>
+    @if (User.IsInRole(EmployeeRole.Admin))
+    {
+        <a class="@On("Employees", "EmployeeAdd")" asp-controller="Admin" asp-action="Employees"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg>Сотрудники</a>
+    }
+    <div class="sub">@User.Identity?.Name</div>
     <div class="title" style="margin-top:24px">Сайт</div>
     <a asp-controller="Home" asp-action="Index"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Открыть сайт</a>
 </aside>

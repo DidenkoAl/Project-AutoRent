@@ -1,3 +1,4 @@
+@model DirectoriesViewModel
 @{
     ViewData["Title"] = "Условия аренды";
 }
@@ -19,9 +20,10 @@
             <h3>Стоимость и скидки</h3>
             <ul class="muted">
                 <li>Оплата за сутки (24 часа)</li>
-                <li>От 3 суток — скидка 5 %</li>
-                <li>От 7 суток — скидка 10 %</li>
-                <li>От 30 суток — скидка 20 %</li>
+                @foreach (var r in Model.DiscountRules)
+                {
+                    <li>От @Fmt.Days(r.MinDays) — скидка @r.Percent.ToString("0.#") %</li>
+                }
             </ul>
         </div>
         <div class="card card-body">
@@ -54,5 +56,18 @@
                 <li>Полное КАСКО без франшизы — дополнительная услуга</li>
             </ul>
         </div>
+    </div>
+
+    <h2 class="mt-32">Пункты выдачи и возврата</h2>
+    <p class="muted">Автомобиль можно получить в одном пункте, а вернуть в другом — пункты выбираются при бронировании.</p>
+    <div class="grid-3">
+        @foreach (var b in Model.Branches)
+        {
+            <div class="card card-body">
+                <h3>@b.Name</h3>
+                <p class="mb-0">@b.Address</p>
+                <p class="muted small mb-0">@b.WorkHours · @Fmt.Phone(b.Phone)</p>
+            </div>
+        }
     </div>
 </div>

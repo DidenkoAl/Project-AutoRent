@@ -14,9 +14,15 @@
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
                 <div class="form-grid">
                     <div class="field">
-                        <label asp-for="Car.Brand">Марка</label>
-                        <input asp-for="Car.Brand" type="text" />
-                        <span asp-validation-for="Car.Brand" class="field-validation-error"></span>
+                        <label asp-for="Car.BrandId">Марка</label>
+                        <select asp-for="Car.BrandId">
+                            <option value="0">— выберите марку —</option>
+                            @foreach (var b in Model.Brands)
+                            {
+                                <option value="@b.Id">@b.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Car.BrandId" class="field-validation-error"></span>
                     </div>
                     <div class="field">
                         <label asp-for="Car.Model">Модель</label>

@@ -9,11 +9,13 @@ namespace AutoRent.Controllers
     {
         private readonly CarRepository _cars;
         private readonly BookingRepository _bookings;
+        private readonly DirectoryRepository _directory;
 
-        public CarsController(CarRepository cars, BookingRepository bookings)
+        public CarsController(CarRepository cars, BookingRepository bookings, DirectoryRepository directory)
         {
             _cars = cars;
             _bookings = bookings;
+            _directory = directory;
         }
 
         // Каталог: /Cars?CategoryId=2&Transmission=АКПП&Start=2026-11-20&End=2026-11-23
@@ -30,7 +32,8 @@ namespace AutoRent.Controllers
             {
                 Filter = filter,
                 Cars = _cars.Search(filter),
-                Categories = _cars.GetCategories()
+                Categories = _cars.GetCategories(),
+                Brands = _cars.GetBrands().Where(b => b.CarsCount > 0).ToList()
             };
             return View(model);
         }
@@ -50,6 +53,7 @@ namespace AutoRent.Controllers
                 Car = car,
                 Services = _bookings.GetServices(),
                 BusyPeriods = _bookings.GetBusyPeriods(id),
+                DiscountRules = _directory.GetDiscountRules(),
                 Similar = _cars.Search(new CarFilter { CategoryId = car.CategoryId })
                                .Where(c => c.Id != car.Id).Take(3).ToList(),
                 Start = s,
@@ -79,7 +83,7 @@ namespace AutoRent.Controllers
             }
 
             var selected = _bookings.GetServices().Where(s => services.Contains(s.Id)).ToList();
-            PriceQuote q = PriceCalculator.Calculate(car, start, end, selected);
+            PriceQuote q = PriceCalculator.Calculate(car, start, end, selected, _directory.GetDiscountRules());
             bool available = _bookings.IsAvailable(id, start, end);
             return Json(new
             {

@@ -30,6 +30,8 @@
             </div>
         </div>
         <table class="spec-table mt-16">
+            <tr><td>Получение</td><td>@Model.PickupBranch<br /><span class="muted small">@Model.PickupAddress</span></td></tr>
+            <tr><td>Возврат</td><td>@Model.ReturnBranch<br /><span class="muted small">@Model.ReturnAddress</span></td></tr>
             <tr><td>Аренда</td><td>@Fmt.Money(Model.BasePrice)</td></tr>
             @if (Model.DiscountPercent > 0)
             {

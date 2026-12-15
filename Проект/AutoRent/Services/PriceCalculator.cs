@@ -17,13 +17,21 @@ namespace AutoRent.Services
     }
 
     /// <summary>
-    /// Расчёт стоимости аренды: посуточно, скидка за длительность
-    /// (5 % от 3 суток, 10 % от 7 суток, 20 % от 30 суток), плюс дополнительные услуги.
-    /// Правила совпадают с классом RentalCalculator из ЛР 8 части 1.
+    /// Расчёт стоимости аренды: посуточно, скидка за длительность по правилам из таблицы DiscountRules
+    /// (по умолчанию 5 % от 3 суток, 10 % от 7 суток, 20 % от 30 суток), плюс дополнительные услуги.
+    /// Правила по умолчанию совпадают с классом RentalCalculator из ЛР 8 части 1.
     /// </summary>
     public static class PriceCalculator
     {
         public const int MaxDays = 90;
+
+        /// <summary>Правила скидок для начального заполнения базы.</summary>
+        public static readonly IReadOnlyList<DiscountRule> DefaultRules = new[]
+        {
+            new DiscountRule { MinDays = 3, Percent = 5 },
+            new DiscountRule { MinDays = 7, Percent = 10 },
+            new DiscountRule { MinDays = 30, Percent = 20 }
+        };
 
         public static int GetDays(DateTime start, DateTime end)
         {
@@ -34,15 +42,15 @@ namespace AutoRent.Services
             return (end.Date - start.Date).Days;
         }
 
-        public static decimal GetDiscountPercent(int days)
+        /// <summary>Скидка — по правилу с наибольшим порогом, который не превышает срок аренды.</summary>
+        public static decimal GetDiscountPercent(int days, IEnumerable<DiscountRule> rules)
         {
-            if (days >= 30) return 20;
-            if (days >= 7) return 10;
-            if (days >= 3) return 5;
-            return 0;
+            DiscountRule? rule = rules.Where(r => r.MinDays <= days).OrderByDescending(r => r.MinDays).FirstOrDefault();
+            return rule?.Percent ?? 0;
         }
 
-        public static PriceQuote Calculate(Car car, DateTime start, DateTime end, IEnumerable<ExtraService> services)
+        public static PriceQuote Calculate(Car car, DateTime start, DateTime end, IEnumerable<ExtraService> services,
+            IEnumerable<DiscountRule> rules)
         {
             int days = GetDays(start, end);
             var quote = new PriceQuote
@@ -50,7 +58,7 @@ namespace AutoRent.Services
                 Days = days,
                 PricePerDay = car.PricePerDay,
                 BasePrice = car.PricePerDay * days,
-                DiscountPercent = GetDiscountPercent(days),
+                DiscountPercent = GetDiscountPercent(days, rules),
                 Deposit = car.Deposit
             };
             quote.DiscountAmount = Math.Round(quote.BasePrice * quote.DiscountPercent / 100m, 0);

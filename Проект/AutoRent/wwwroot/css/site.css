@@ -198,6 +198,8 @@ section { padding: 48px 0 8px; }
 .admin-side .title { color: #94A3B8; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 8px 12px 10px; }
 .admin-side a { display: flex; align-items: center; gap: 10px; color: #E2E8F0; padding: 10px 12px; border-radius: 8px; margin-bottom: 4px; font-weight: 500; }
 .admin-side a:hover, .admin-side a.active { background: #1E293B; color: var(--white); }
+.admin-side .sub { margin: 14px 12px 0; padding-top: 12px; border-top: 1px solid #1E293B; color: #94A3B8; font-size: 13px; }
+.table.history td { vertical-align: top; }
 .admin-side .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .admin-main { padding: 28px 32px 48px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }

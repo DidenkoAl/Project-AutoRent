@@ -11,7 +11,10 @@
             <div class="hero-badges">
                 <div><b>@(Model.Categories.Sum(c => c.CarsCount))</b> автомобилей</div>
                 <div><b>от @(Fmt.Money(Model.Categories.Where(c => c.MinPrice > 0).Select(c => c.MinPrice).DefaultIfEmpty(0m).Min()))</b> в сутки</div>
-                <div><b>−20 %</b> при аренде от 30 дней</div>
+                @if (Model.TopDiscount != null)
+                {
+                    <div><b>−@Model.TopDiscount.Percent.ToString("0") %</b> при аренде от @Fmt.Days(Model.TopDiscount.MinDays)</div>
+                }
             </div>
         </div>
         <div class="hero-art">@CarArt.Svg("suv", "#F8FAFC")</div>

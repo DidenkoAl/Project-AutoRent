@@ -1,0 +1,70 @@
+@model EmployeesViewModel
+@{
+    ViewData["Title"] = "Сотрудники";
+    ViewData["HideFooter"] = true;
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Сотрудники</h1>
+        <p class="muted">Пароли хранятся только в виде хэша. Сотрудник не удаляется, а блокируется: его действия остаются в журнале статусов.</p>
+        <partial name="_Messages" />
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start">
+            <div class="card" style="overflow-x:auto">
+                <table class="table">
+                    <tr><th>Сотрудник</th><th>Логин</th><th>Роль</th><th>Доступ</th><th></th></tr>
+                    @foreach (var e in Model.Employees)
+                    {
+                        <tr style="@(e.IsActive ? "" : "opacity:.6")">
+                            <td><b>@e.FullName</b>@if (e.Id == Model.CurrentId) { <span class="muted small"> (это вы)</span> }<br /><span class="muted small">с @Fmt.Date(e.CreatedAt)</span></td>
+                            <td><code>@e.Login</code></td>
+                            <td>@e.Role</td>
+                            <td>@if (e.IsActive) { <span class="badge badge-completed">Активен</span> } else { <span class="badge badge-cancelled">Заблокирован</span> }</td>
+                            <td>
+                                @if (e.Id != Model.CurrentId)
+                                {
+                                    <form method="post" asp-action="EmployeeToggle" class="inline-form">
+                                        <input type="hidden" name="id" value="@e.Id" />
+                                        <input type="hidden" name="active" value="@((!e.IsActive).ToString().ToLowerInvariant())" />
+                                        <button class="btn @(e.IsActive ? "btn-danger" : "btn-outline") btn-sm">@(e.IsActive ? "Заблокировать" : "Разблокировать")</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <form method="post" asp-action="EmployeeAdd" class="card card-body">
+                <h3>Новый сотрудник</h3>
+                <div class="field">
+                    <label asp-for="Form.FullName">ФИО</label>
+                    <input asp-for="Form.FullName" type="text" />
+                    <span asp-validation-for="Form.FullName" class="field-validation-error"></span>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label asp-for="Form.Login">Логин</label>
+                        <input asp-for="Form.Login" type="text" autocomplete="off" />
+                        <span asp-validation-for="Form.Login" class="field-validation-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Form.Role">Роль</label>
+                        <select asp-for="Form.Role">
+                            @foreach (var r in EmployeeRole.All)
+                            {
+                                <option value="@r">@r</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.Password">Пароль</label>
+                    <input asp-for="Form.Password" type="password" autocomplete="new-password" />
+                    <span asp-validation-for="Form.Password" class="field-validation-error"></span>
+                </div>
+                <button class="btn btn-primary">Добавить сотрудника</button>
+                <p class="muted small mb-0 mt-16">Менеджер работает с бронированиями, автопарком и обслуживанием. Администратор также управляет сотрудниками, пунктами выдачи и скидками.</p>
+            </form>
+        </div>
+    </main>
+</div>

@@ -8,6 +8,7 @@ namespace AutoRent.Models
     {
         public List<Category> Categories { get; set; } = new();
         public List<Car> Popular { get; set; } = new();
+        public DiscountRule? TopDiscount { get; set; }
         public DateTime Start { get; set; }
         public DateTime End { get; set; }
     }
@@ -17,6 +18,7 @@ namespace AutoRent.Models
         public CarFilter Filter { get; set; } = new();
         public List<Car> Cars { get; set; } = new();
         public List<Category> Categories { get; set; } = new();
+        public List<Brand> Brands { get; set; } = new();
         public bool DatesSelected => Filter.Start.HasValue && Filter.End.HasValue;
     }
 
@@ -25,6 +27,7 @@ namespace AutoRent.Models
         public Car Car { get; set; } = new();
         public List<ExtraService> Services { get; set; } = new();
         public List<(DateTime Start, DateTime End)> BusyPeriods { get; set; } = new();
+        public List<DiscountRule> DiscountRules { get; set; } = new();
         public List<Car> Similar { get; set; } = new();
         public DateTime Start { get; set; }
         public DateTime End { get; set; }
@@ -42,6 +45,14 @@ namespace AutoRent.Models
         [Display(Name = "Дата возврата")]
         [DataType(DataType.Date)]
         public DateTime End { get; set; }
+
+        [Display(Name = "Пункт получения")]
+        [Range(1, int.MaxValue, ErrorMessage = "Выберите пункт получения")]
+        public int PickupBranchId { get; set; }
+
+        [Display(Name = "Пункт возврата")]
+        [Range(1, int.MaxValue, ErrorMessage = "Выберите пункт возврата")]
+        public int ReturnBranchId { get; set; }
 
         [Display(Name = "Фамилия, имя, отчество")]
         [Required(ErrorMessage = "Укажите ФИО")]
@@ -79,6 +90,7 @@ namespace AutoRent.Models
         public BookingForm Form { get; set; } = new();
         public Car Car { get; set; } = new();
         public List<ExtraService> Services { get; set; } = new();
+        public List<Branch> Branches { get; set; } = new();
         public PriceQuote? Quote { get; set; }
     }
 
@@ -118,6 +130,7 @@ namespace AutoRent.Models
     {
         public Car Car { get; set; } = new();
         public List<Category> Categories { get; set; } = new();
+        public List<Brand> Brands { get; set; } = new();
         public bool IsNew => Car.Id == 0;
 
         public static readonly string[] Transmissions = { "АКПП", "МКПП" };
@@ -127,5 +140,59 @@ namespace AutoRent.Models
             ("sedan", "Седан"), ("hatch", "Хэтчбек"), ("suv", "Кроссовер / внедорожник"),
             ("minivan", "Минивэн"), ("coupe", "Купе")
         };
+    }
+
+    /// <summary>Страница «Справочники»: пункты выдачи и правила скидок.</summary>
+    public class DirectoriesViewModel
+    {
+        public List<Branch> Branches { get; set; } = new();
+        public List<DiscountRule> DiscountRules { get; set; } = new();
+        public List<ExtraService> Services { get; set; } = new();
+    }
+
+    /// <summary>Форма добавления сотрудника.</summary>
+    public class EmployeeForm
+    {
+        [Required(ErrorMessage = "Введите логин")]
+        [RegularExpression(@"^[a-zA-Z0-9_.\-]{3,30}$", ErrorMessage = "Латинские буквы, цифры, точка, дефис; 3–30 символов")]
+        public string Login { get; set; } = "";
+
+        [Required(ErrorMessage = "Введите ФИО")]
+        [StringLength(100, MinimumLength = 5, ErrorMessage = "ФИО — от 5 до 100 символов")]
+        public string FullName { get; set; } = "";
+
+        public string Role { get; set; } = EmployeeRole.Manager;
+
+        [Required(ErrorMessage = "Введите пароль")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "Пароль — не короче 8 символов")]
+        [DataType(DataType.Password)]
+        public string Password { get; set; } = "";
+    }
+
+    public class EmployeesViewModel
+    {
+        public List<Employee> Employees { get; set; } = new();
+        public EmployeeForm Form { get; set; } = new();
+        public int CurrentId { get; set; }
+    }
+
+    /// <summary>Форма постановки автомобиля на обслуживание.</summary>
+    public class MaintenanceForm
+    {
+        public int CarId { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime Start { get; set; } = DateTime.Today;
+        [DataType(DataType.Date)]
+        public DateTime End { get; set; } = DateTime.Today.AddDays(1);
+        public string Kind { get; set; } = MaintenanceRecord.Kinds[0];
+        [StringLength(300)]
+        public string? Comment { get; set; }
+    }
+
+    public class MaintenanceViewModel
+    {
+        public List<MaintenanceRecord> Records { get; set; } = new();
+        public List<Car> Cars { get; set; } = new();
+        public MaintenanceForm Form { get; set; } = new();
     }
 }

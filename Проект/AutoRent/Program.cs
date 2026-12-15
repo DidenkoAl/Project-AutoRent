@@ -26,13 +26,16 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddSingleton<Db>();
 builder.Services.AddScoped<CarRepository>();
 builder.Services.AddScoped<BookingRepository>();
+builder.Services.AddScoped<DirectoryRepository>();
+builder.Services.AddScoped<EmployeeRepository>();
+builder.Services.AddScoped<MaintenanceRepository>();
 
-// Аутентификация администратора по cookie
+// Аутентификация сотрудников по cookie (учётные записи — в таблице Employees)
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/Denied";
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.Cookie.Name = "AutoRent.Admin";
     });
@@ -41,7 +44,7 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // Создание базы данных и начальных данных при первом запуске
-DbInitializer.Initialize(app.Services.GetRequiredService<Db>());
+DbInitializer.Initialize(app.Services.GetRequiredService<Db>(), app.Configuration);
 
 // Русская культура: формат дат и чисел (19.11.2026, 4 800 ₽)
 var ru = new CultureInfo("ru-RU");

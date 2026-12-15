@@ -1,6 +1,5 @@
 using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
+using AutoRent.Data;
 using AutoRent.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -9,18 +8,21 @@ using Microsoft.AspNetCore.Mvc;
 namespace AutoRent.Controllers
 {
     /// <summary>
-    /// Вход администратора. Логин и пароль задаются в appsettings.json (раздел Admin)
-    /// или переменными окружения Admin__Login / Admin__Password на хостинге.
+    /// Вход сотрудников. Учётные записи хранятся в таблице Employees (пароль — хэш PBKDF2 с солью).
+    /// Первый администратор создаётся при запуске из настроек Admin:Login / Admin:Password
+    /// (на хостинге — переменные окружения Admin__Login, Admin__Password).
     /// </summary>
     public class AccountController : Controller
     {
         private readonly IConfiguration _configuration;
         private readonly IWebHostEnvironment _env;
+        private readonly EmployeeRepository _employees;
 
-        public AccountController(IConfiguration configuration, IWebHostEnvironment env)
+        public AccountController(IConfiguration configuration, IWebHostEnvironment env, EmployeeRepository employees)
         {
             _configuration = configuration;
             _env = env;
+            _employees = employees;
         }
 
         [HttpGet]
@@ -35,21 +37,14 @@ namespace AutoRent.Controllers
         {
             if (!ModelState.IsValid) return View(model);
 
-            string login = _configuration["Admin:Login"] ?? "admin";
-            string password = _configuration["Admin:Password"] ?? "";
-            if (!SafeEquals(model.Login, login) || !SafeEquals(model.Password, password) || password.Length == 0)
+            Employee? employee = _employees.Authenticate(model.Login, model.Password);
+            if (employee == null)
             {
                 ModelState.AddModelError("", "Неверный логин или пароль");
                 return View(model);
             }
 
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.Name, login),
-                new Claim(ClaimTypes.Role, "Admin")
-            };
-            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
+            await SignInAsync(employee, persistent: false);
 
             // переход только на локальные адреса (защита от открытого перенаправления)
             if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
@@ -70,16 +65,11 @@ namespace AutoRent.Controllers
                            && _configuration.GetValue<bool>("Admin:AllowDemoLogin")
                            && HttpContext.Connection.RemoteIpAddress != null
                            && System.Net.IPAddress.IsLoopback(HttpContext.Connection.RemoteIpAddress);
-            if (!allowed) return NotFound();
+            Employee? employee = allowed ? _employees.GetByLogin(_configuration["Admin:Login"] ?? "admin") : null;
+            if (employee == null || !employee.IsActive) return NotFound();
 
-            var identity = new ClaimsIdentity(new[]
-            {
-                new Claim(ClaimTypes.Name, _configuration["Admin:Login"] ?? "admin"),
-                new Claim(ClaimTypes.Role, "Admin")
-            }, CookieAuthenticationDefaults.AuthenticationScheme);
             // постоянный cookie: сохраняется между запусками браузера, которым делаются снимки
-            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity),
-                new AuthenticationProperties { IsPersistent = true });
+            await SignInAsync(employee, persistent: true);
             return Redirect(!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : "/Admin");
         }
 
@@ -91,8 +81,25 @@ namespace AutoRent.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // сравнение за постоянное время (не выдаёт длину совпадения по времени ответа)
-        private static bool SafeEquals(string a, string b) =>
-            CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(a ?? ""), Encoding.UTF8.GetBytes(b ?? ""));
+        // недостаточно прав (например, менеджер открыл раздел «Сотрудники»)
+        public IActionResult Denied()
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            return View();
+        }
+
+        /// <summary>Cookie с идентификатором, именем и ролью сотрудника.</summary>
+        private Task SignInAsync(Employee employee, bool persistent)
+        {
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, employee.Id.ToString()),
+                new Claim(ClaimTypes.Name, employee.FullName),
+                new Claim(ClaimTypes.Role, employee.Role)
+            };
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            return HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity),
+                new AuthenticationProperties { IsPersistent = persistent });
+        }
     }
 }

@@ -39,6 +39,16 @@
                 </select>
             </div>
             <div class="field">
+                <label for="BrandId">Марка</label>
+                <select id="BrandId" name="BrandId">
+                    <option value="">Все марки</option>
+                    @foreach (var b in Model.Brands)
+                    {
+                        <option value="@b.Id" selected="@(f.BrandId == b.Id)">@b.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
                 <label for="Transmission">Коробка передач</label>
                 <select id="Transmission" name="Transmission">
                     <option value="">Любая</option>
@@ -87,7 +97,7 @@
                 @foreach (var s in new[] { ("price", "Сначала дешёвые"), ("price_desc", "Сначала дорогие"), ("year", "Новее"), ("name", "По названию") })
                 {
                     <a class="chip @(f.Sort == s.Item1 ? "active" : "")"
-                       asp-action="Index" asp-route-Sort="@s.Item1" asp-route-CategoryId="@f.CategoryId"
+                       asp-action="Index" asp-route-Sort="@s.Item1" asp-route-CategoryId="@f.CategoryId" asp-route-BrandId="@f.BrandId"
                        asp-route-Transmission="@f.Transmission" asp-route-Fuel="@f.Fuel" asp-route-MinSeats="@f.MinSeats"
                        asp-route-MaxPrice="@f.MaxPrice" asp-route-Start="@start" asp-route-End="@end" asp-route-Search="@f.Search">@s.Item2</a>
                 }

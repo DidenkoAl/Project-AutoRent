@@ -57,7 +57,10 @@
 
     <aside class="card booking-widget">
         <div class="big-price">@Fmt.Money(car.PricePerDay) <span class="muted" style="font-size:16px;font-weight:500">/ сутки</span></div>
-        <p class="muted small mt-0">Скидка 5 % от 3 суток, 10 % от 7 суток, 20 % от 30 суток</p>
+        @if (Model.DiscountRules.Count > 0)
+        {
+            <p class="muted small mt-0">Скидка @string.Join(", ", Model.DiscountRules.Select(r => $"{r.Percent:0.#} % от {Fmt.Days(r.MinDays)}"))</p>
+        }
 
         <form method="get" asp-controller="Booking" asp-action="Create" id="quoteForm" data-car="@car.Id">
             <input type="hidden" name="carId" value="@car.Id" />

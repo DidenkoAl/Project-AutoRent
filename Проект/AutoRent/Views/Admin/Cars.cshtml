@@ -3,6 +3,7 @@
     ViewData["Title"] = "Автопарк";
     ViewData["HideFooter"] = true;
     var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+    var brands = ViewBag.Brands as List<Brand> ?? new List<Brand>();
 }
 <div class="admin">
     <partial name="_AdminSide" />
@@ -63,6 +64,35 @@
                 <div class="field"><label for="name">Название</label><input type="text" id="name" name="name" /></div>
                 <div class="field"><label for="description">Описание</label><input type="text" id="description" name="description" /></div>
                 <button class="btn btn-primary">Добавить класс</button>
+            </form>
+        </div>
+
+        <h2 class="mt-32">Марки</h2>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start">
+            <div class="card">
+                <table class="table">
+                    <tr><th>Марка</th><th>Страна</th><th>Авто</th><th></th></tr>
+                    @foreach (var br in brands)
+                    {
+                        <tr>
+                            <td><b>@br.Name</b></td>
+                            <td class="muted">@br.Country</td>
+                            <td>@br.CarsCount</td>
+                            <td>
+                                <form method="post" asp-action="BrandDelete" asp-route-id="@br.Id" class="inline-form"
+                                      onsubmit="return confirm('Удалить марку @(br.Name)?');">
+                                    <button class="btn btn-danger btn-sm">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <form method="post" asp-action="BrandAdd" class="card card-body">
+                <h3>Новая марка</h3>
+                <div class="field"><label for="brandName">Название</label><input type="text" id="brandName" name="name" maxlength="40" /></div>
+                <div class="field"><label for="brandCountry">Страна</label><input type="text" id="brandCountry" name="country" maxlength="40" /></div>
+                <button class="btn btn-primary">Добавить марку</button>
             </form>
         </div>
     </main>

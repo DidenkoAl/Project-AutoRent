@@ -51,6 +51,7 @@
             </div>
             <table class="spec-table mt-16">
                 <tr><td>Клиент</td><td>@b.ClientName</td></tr>
+                <tr><td>Получение и возврат</td><td>@(b.PickupBranchId == b.ReturnBranchId ? b.PickupBranch : b.PickupBranch + " → " + b.ReturnBranch)</td></tr>
                 <tr><td>Дополнительные услуги</td><td>@(b.Services.Count == 0 ? "нет" : string.Join(", ", b.Services.Select(s => s.Name)))</td></tr>
                 <tr><td>Стоимость</td><td>@Fmt.Money(b.TotalPrice)</td></tr>
                 <tr><td>Оформлено</td><td>@b.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td></tr>

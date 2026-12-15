@@ -10,6 +10,7 @@ namespace AutoRent.Data
     {
         public int CarsTotal { get; set; }
         public int CarsBusyToday { get; set; }
+        public int CarsInService { get; set; }
         public int BookingsNew { get; set; }
         public int BookingsActive { get; set; }
         public int ClientsTotal { get; set; }
@@ -18,9 +19,9 @@ namespace AutoRent.Data
     }
 
     /// <summary>
-    /// Бронирования, клиенты и дополнительные услуги (ADO.NET).
+    /// Бронирования, журнал статусов, клиенты и дополнительные услуги (ADO.NET).
     /// Создание брони выполняется в транзакции: проверка занятости автомобиля,
-    /// поиск/создание клиента, запись брони и выбранных услуг.
+    /// поиск/создание клиента, запись брони, выбранных услуг и первой записи журнала.
     /// </summary>
     public class BookingRepository
     {
@@ -32,11 +33,16 @@ namespace AutoRent.Data
         }
 
         private const string SelectBooking = @"
-            SELECT b.*, c.Brand || ' ' || c.Model AS CarTitle, c.Color AS CarColor, c.BodyType AS CarBodyType,
-                   cl.FullName AS ClientName, cl.Phone AS ClientPhone, cl.Email AS ClientEmail
+            SELECT b.*, br.Name || ' ' || c.Model AS CarTitle, c.Color AS CarColor, c.BodyType AS CarBodyType,
+                   cl.FullName AS ClientName, cl.Phone AS ClientPhone, cl.Email AS ClientEmail,
+                   pb.Name AS PickupBranch, pb.Address AS PickupAddress,
+                   rb.Name AS ReturnBranch, rb.Address AS ReturnAddress
             FROM Bookings b
             JOIN Cars c ON c.Id = b.CarId
-            JOIN Clients cl ON cl.Id = b.ClientId";
+            JOIN Brands br ON br.Id = c.BrandId
+            JOIN Clients cl ON cl.Id = b.ClientId
+            JOIN Branches pb ON pb.Id = b.PickupBranchId
+            JOIN Branches rb ON rb.Id = b.ReturnBranchId";
 
         private static Booking Map(SqliteDataReader r) => new Booking
         {
@@ -44,6 +50,8 @@ namespace AutoRent.Data
             Code = Db.Str(r, "Code"),
             CarId = Db.Int(r, "CarId"),
             ClientId = Db.Int(r, "ClientId"),
+            PickupBranchId = Db.Int(r, "PickupBranchId"),
+            ReturnBranchId = Db.Int(r, "ReturnBranchId"),
             StartDate = Db.Date(r, "StartDate"),
             EndDate = Db.Date(r, "EndDate"),
             Days = Db.Int(r, "Days"),
@@ -59,7 +67,11 @@ namespace AutoRent.Data
             CarBodyType = Db.Str(r, "CarBodyType"),
             ClientName = Db.Str(r, "ClientName"),
             ClientPhone = Db.Str(r, "ClientPhone"),
-            ClientEmail = Db.Str(r, "ClientEmail")
+            ClientEmail = Db.Str(r, "ClientEmail"),
+            PickupBranch = Db.Str(r, "PickupBranch"),
+            PickupAddress = Db.Str(r, "PickupAddress"),
+            ReturnBranch = Db.Str(r, "ReturnBranch"),
+            ReturnAddress = Db.Str(r, "ReturnAddress")
         };
 
         // ---------------- Услуги ----------------
@@ -86,7 +98,10 @@ namespace AutoRent.Data
 
         // ---------------- Занятость ----------------
 
-        /// <summary>Свободен ли автомобиль на даты [start; end) — нет пересекающихся активных броней.</summary>
+        /// <summary>
+        /// Свободен ли автомобиль на даты [start; end): нет пересекающихся активных броней
+        /// и автомобиль не стоит на обслуживании.
+        /// </summary>
         public bool IsAvailable(int carId, DateTime start, DateTime end, SqliteConnection? connection = null,
             SqliteTransaction? tx = null)
         {
@@ -95,9 +110,11 @@ namespace AutoRent.Data
             try
             {
                 using var cmd = Db.Command(conn, @"
-                    SELECT COUNT(*) FROM Bookings
-                    WHERE CarId = $car AND Status IN ('Новая', 'Подтверждена', 'Выдана')
-                      AND StartDate < $end AND EndDate > $start;",
+                    SELECT (SELECT COUNT(*) FROM Bookings
+                            WHERE CarId = $car AND Status IN ('Новая', 'Подтверждена', 'Выдана')
+                              AND StartDate < $end AND EndDate > $start)
+                         + (SELECT COUNT(*) FROM Maintenance
+                            WHERE CarId = $car AND StartDate < $end AND EndDate > $start);",
                     ("$car", carId), ("$start", Db.Iso(start)), ("$end", Db.Iso(end)));
                 cmd.Transaction = tx;
                 return (long)(cmd.ExecuteScalar() ?? 0L) == 0;
@@ -108,7 +125,7 @@ namespace AutoRent.Data
             }
         }
 
-        /// <summary>Периоды, на которые автомобиль уже забронирован (для подсказки клиенту).</summary>
+        /// <summary>Периоды, когда автомобиль занят бронями или обслуживанием (для подсказки клиенту).</summary>
         public List<(DateTime Start, DateTime End)> GetBusyPeriods(int carId)
         {
             var list = new List<(DateTime, DateTime)>();
@@ -116,6 +133,9 @@ namespace AutoRent.Data
             using var cmd = Db.Command(connection, @"
                 SELECT StartDate, EndDate FROM Bookings
                 WHERE CarId = $car AND Status IN ('Новая', 'Подтверждена', 'Выдана') AND EndDate >= $today
+                UNION ALL
+                SELECT StartDate, EndDate FROM Maintenance
+                WHERE CarId = $car AND EndDate >= $today
                 ORDER BY StartDate;", ("$car", carId), ("$today", Db.Iso(DateTime.Today)));
             using SqliteDataReader r = cmd.ExecuteReader();
             while (r.Read()) list.Add((Db.Date(r, "StartDate"), Db.Date(r, "EndDate")));
@@ -128,13 +148,15 @@ namespace AutoRent.Data
         /// Создание бронирования в одной транзакции. Возвращает код брони
         /// или null, если автомобиль за это время успели занять.
         /// </summary>
-        public string? Create(Car car, Client client, DateTime start, DateTime end,
+        public string? Create(Car car, Client client, DateTime start, DateTime end, int pickupBranchId, int returnBranchId,
             List<ExtraService> services, string comment)
         {
-            PriceQuote quote = PriceCalculator.Calculate(car, start, end, services);
-
             using SqliteConnection connection = _db.Open();
             using SqliteTransaction tx = connection.BeginTransaction();
+
+            // цена считается по действующим правилам скидок и фиксируется в брони
+            PriceQuote quote = PriceCalculator.Calculate(car, start, end, services,
+                DirectoryRepository.LoadRules(connection, tx));
 
             if (!IsAvailable(car.Id, start, end, connection, tx))
             {
@@ -172,11 +194,13 @@ namespace AutoRent.Data
             string code = NewCode();
             long bookingId;
             using (var insert = Db.Command(connection, @"
-                INSERT INTO Bookings (Code, CarId, ClientId, StartDate, EndDate, Days, BasePrice, DiscountPercent,
-                                      ServicesPrice, TotalPrice, Status, Comment, CreatedAt)
-                VALUES ($code, $car, $client, $start, $end, $days, $base, $disc, $serv, $total, 'Новая', $comment, $created);
+                INSERT INTO Bookings (Code, CarId, ClientId, PickupBranchId, ReturnBranchId, StartDate, EndDate, Days,
+                                      BasePrice, DiscountPercent, ServicesPrice, TotalPrice, Status, Comment, CreatedAt)
+                VALUES ($code, $car, $client, $pick, $ret, $start, $end, $days, $base, $disc, $serv, $total, 'Новая',
+                        $comment, $created);
                 SELECT last_insert_rowid();",
-                ("$code", code), ("$car", car.Id), ("$client", clientId), ("$start", Db.Iso(start)), ("$end", Db.Iso(end)),
+                ("$code", code), ("$car", car.Id), ("$client", clientId), ("$pick", pickupBranchId), ("$ret", returnBranchId),
+                ("$start", Db.Iso(start)), ("$end", Db.Iso(end)),
                 ("$days", quote.Days), ("$base", (double)quote.BasePrice), ("$disc", (double)quote.DiscountPercent),
                 ("$serv", (double)quote.ServicesPrice), ("$total", (double)quote.TotalPrice),
                 ("$comment", comment ?? ""), ("$created", Db.IsoTime(DateTime.Now))))
@@ -195,6 +219,7 @@ namespace AutoRent.Data
                 link.ExecuteNonQuery();
             }
 
+            AddHistory(connection, tx, bookingId, null, BookingStatus.New, null, "Оформлено на сайте");
             tx.Commit();
             return code;
         }
@@ -223,7 +248,11 @@ namespace AutoRent.Data
             {
                 if (r.Read()) booking = Map(r);
             }
-            if (booking != null) booking.Services = GetBookingServices(connection, booking.Id);
+            if (booking != null)
+            {
+                booking.Services = GetBookingServices(connection, booking.Id);
+                booking.History = GetHistory(connection, booking.Id);
+            }
             return booking;
         }
 
@@ -236,8 +265,50 @@ namespace AutoRent.Data
             {
                 if (r.Read()) booking = Map(r);
             }
-            if (booking != null) booking.Services = GetBookingServices(connection, booking.Id);
+            if (booking != null)
+            {
+                booking.Services = GetBookingServices(connection, booking.Id);
+                booking.History = GetHistory(connection, booking.Id);
+            }
             return booking;
+        }
+
+        /// <summary>Журнал статусов брони: кто и когда изменил статус (пустое имя — клиент на сайте).</summary>
+        private static List<StatusChange> GetHistory(SqliteConnection connection, int bookingId)
+        {
+            var list = new List<StatusChange>();
+            using var cmd = Db.Command(connection, @"
+                SELECT h.*, IFNULL(e.FullName, '') AS EmployeeName
+                FROM BookingStatusHistory h LEFT JOIN Employees e ON e.Id = h.EmployeeId
+                WHERE h.BookingId = $id ORDER BY h.ChangedAt, h.Id;", ("$id", bookingId));
+            using SqliteDataReader r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                list.Add(new StatusChange
+                {
+                    Id = Db.Int(r, "Id"),
+                    BookingId = Db.Int(r, "BookingId"),
+                    OldStatus = r["OldStatus"] is DBNull ? null : Db.Str(r, "OldStatus"),
+                    NewStatus = Db.Str(r, "NewStatus"),
+                    ChangedAt = Db.Date(r, "ChangedAt"),
+                    EmployeeId = r["EmployeeId"] is DBNull ? null : Db.Int(r, "EmployeeId"),
+                    EmployeeName = Db.Str(r, "EmployeeName"),
+                    Comment = Db.Str(r, "Comment")
+                });
+            }
+            return list;
+        }
+
+        private static void AddHistory(SqliteConnection connection, SqliteTransaction tx, long bookingId,
+            string? oldStatus, string newStatus, int? employeeId, string comment)
+        {
+            using var cmd = Db.Command(connection, @"
+                INSERT INTO BookingStatusHistory (BookingId, OldStatus, NewStatus, ChangedAt, EmployeeId, Comment)
+                VALUES ($b, $old, $new, $at, $emp, $c);",
+                ("$b", bookingId), ("$old", oldStatus), ("$new", newStatus), ("$at", Db.IsoTime(DateTime.Now)),
+                ("$emp", employeeId), ("$c", comment ?? ""));
+            cmd.Transaction = tx;
+            cmd.ExecuteNonQuery();
         }
 
         private static List<ExtraService> GetBookingServices(SqliteConnection connection, int bookingId)
@@ -276,7 +347,7 @@ namespace AutoRent.Data
             if (!string.IsNullOrEmpty(status)) { sql += " AND b.Status = $status"; p.Add(("$status", status)); }
             if (!string.IsNullOrWhiteSpace(search))
             {
-                sql += " AND (b.Code LIKE $q OR cl.FullName LIKE $q OR cl.Phone LIKE $q OR (c.Brand || ' ' || c.Model) LIKE $q)";
+                sql += " AND (b.Code LIKE $q OR cl.FullName LIKE $q OR cl.Phone LIKE $q OR (br.Name || ' ' || c.Model) LIKE $q)";
                 p.Add(("$q", "%" + search.Trim() + "%"));
             }
             sql += " ORDER BY b.StartDate DESC, b.Id DESC;";
@@ -302,13 +373,37 @@ namespace AutoRent.Data
             return list;
         }
 
-        public void SetStatus(int id, string status)
+        /// <summary>
+        /// Смена статуса с записью в журнал (в одной транзакции).
+        /// employeeId = null — действие клиента на сайте. Возвращает false, если переход недопустим.
+        /// </summary>
+        public bool SetStatus(int id, string status, int? employeeId, string? comment = null)
         {
             if (!BookingStatus.All.Contains(status)) throw new ArgumentException("Неизвестный статус");
             using SqliteConnection connection = _db.Open();
-            using var cmd = Db.Command(connection, "UPDATE Bookings SET Status = $s WHERE Id = $id;",
-                ("$s", status), ("$id", id));
-            cmd.ExecuteNonQuery();
+            using SqliteTransaction tx = connection.BeginTransaction();
+
+            string? current;
+            using (var read = Db.Command(connection, "SELECT Status FROM Bookings WHERE Id = $id;", ("$id", id)))
+            {
+                read.Transaction = tx;
+                current = read.ExecuteScalar() as string;
+            }
+            if (current == null || !BookingStatus.CanChange(current, status))
+            {
+                tx.Rollback();
+                return false;
+            }
+
+            using (var cmd = Db.Command(connection, "UPDATE Bookings SET Status = $s WHERE Id = $id;",
+                       ("$s", status), ("$id", id)))
+            {
+                cmd.Transaction = tx;
+                cmd.ExecuteNonQuery();
+            }
+            AddHistory(connection, tx, id, current, status, employeeId, comment ?? "");
+            tx.Commit();
+            return true;
         }
 
         // ---------------- Клиенты и статистика ----------------
@@ -354,6 +449,8 @@ namespace AutoRent.Data
             stats.CarsTotal = (int)Scalar("SELECT COUNT(*) FROM Cars WHERE IsActive = 1;");
             stats.CarsBusyToday = (int)Scalar(@"SELECT COUNT(DISTINCT CarId) FROM Bookings
                 WHERE Status IN ('Подтверждена', 'Выдана') AND StartDate <= $t AND EndDate > $t;", ("$t", today));
+            stats.CarsInService = (int)Scalar(@"SELECT COUNT(DISTINCT CarId) FROM Maintenance
+                WHERE StartDate <= $t AND EndDate > $t;", ("$t", today));
             stats.BookingsNew = (int)Scalar("SELECT COUNT(*) FROM Bookings WHERE Status = 'Новая';");
             stats.BookingsActive = (int)Scalar("SELECT COUNT(*) FROM Bookings WHERE Status IN ('Подтверждена', 'Выдана');");
             stats.ClientsTotal = (int)Scalar("SELECT COUNT(*) FROM Clients;");

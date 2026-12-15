@@ -176,6 +176,11 @@ echo "== Проект AutoRent" | tee -a "$LOG"
 rm -f Проект/AutoRent/App_Data/autorent.db*
 plus() { date -v+"$1"d +%Y-%m-%d 2>/dev/null || date -d "+$1 days" +%Y-%m-%d; }
 S=$(plus 30); E=$(plus 33)
+# страница не должна содержать текст
+get_not() {   # описание адрес текст
+    curl -s -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/body" "$2"
+    grep -q -- "$3" "$TMP/body" && bad "$1 — в ответе есть «$3»" || ok "$1"
+}
 if start Проект/AutoRent 5200; then
     B=http://localhost:5200
     get "AutoRent: главная" $B/ "AutoRent"
@@ -183,40 +188,87 @@ if start Проект/AutoRent 5200; then
     get "AutoRent: фильтр по датам" "$B/Cars?Start=$S&End=$E&Sort=price"
     get "AutoRent: карточка автомобиля" "$B/Cars/Details/5?start=$S&end=$E"
     get "AutoRent: расчёт цены (AJAX)" "$B/Cars/Quote?id=5&start=$S&end=$E&services=1" "total"
-    get "AutoRent: условия аренды" $B/Home/Terms
     code=$(curl -s -o /dev/null -w "%{http_code}" $B/Cars/Details/999)
     [ "$code" = "404" ] && ok "AutoRent: 404 для несуществующей машины" || bad "AutoRent: несуществующая машина — HTTP $code"
+
+    # справочники: марки, пункты выдачи, скидки, обслуживание
+    get "AutoRent: фильтр по марке Toyota (Brands)" "$B/Cars?BrandId=10" "Camry"
+    get_not "AutoRent: в фильтре по марке нет чужих марок" "$B/Cars?BrandId=10" "Solaris"
+    get "AutoRent: условия — пункты выдачи из Branches" $B/Home/Terms "Аэропорт Шереметьево"
+    grep -q "скидка 20 %" "$TMP/body" && ok "AutoRent: условия — скидки из DiscountRules" || bad "AutoRent: условия — нет скидок из DiscountRules"
+    T1=$(plus 1); T2=$(plus 2)
+    get "AutoRent: автомобиль на ТО не бронируется (Maintenance)" "$B/Cars/Quote?id=3&start=$T1&end=$T2" '"available":false'
+    get_not "AutoRent: автомобиль на ТО скрыт в каталоге на эти даты" "$B/Cars?Start=$T1&End=$T2" "Vesta"
+
     F="$B/Booking/Create?carId=5&start=$S&end=$E"
+    BR="Form.PickupBranchId=1&Form.ReturnBranchId=2"
     post_form "AutoRent: неверные телефон и e-mail не принимаются" "$F" \
-        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест&Form.Phone=123&Form.Email=bad&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&$BR&Form.FullName=Тестов+Тест&Form.Phone=123&Form.Email=bad&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
         'field-validation-error[^>]*>Неверный формат e-mail'
     grep -q 'field-validation-error[^>]*>Формат: ' "$TMP/body" && ok "AutoRent: подсказка под полем телефона" || bad "AutoRent: нет подсказки под полем телефона"
     post_form "AutoRent: дата возврата раньше даты получения" "$F" \
-        "Form.CarId=5&Form.Start=$E&Form.End=$S&Form.FullName=Тестов+Тест&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
+        "Form.CarId=5&Form.Start=$E&Form.End=$S&$BR&Form.FullName=Тестов+Тест&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
         'field-validation-error[^>]*>Дата возврата должна быть позже'
+    post_form "AutoRent: несуществующий пункт выдачи не принимается" "$F" \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.PickupBranchId=99&Form.ReturnBranchId=1&Form.FullName=Тестов+Тест&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.AcceptTerms=true" \
+        'field-validation-error[^>]*>Выберите пункт получения'
     post_form "AutoRent: оформление брони" "$F" \
-        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Тестов+Тест+Тестович&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.ServiceIds=1&Form.AcceptTerms=true" "AR-"
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&$BR&Form.FullName=Тестов+Тест+Тестович&Form.Phone=%2B79990001122&Form.Email=test%40example.ru&Form.DriverLicense=7712345678&Form.ServiceIds=1&Form.AcceptTerms=true" "AR-"
     bcode=$(grep -o 'AR-[A-Z0-9]\{6\}' "$TMP/body" | head -1)
     # Post/Redirect/Get: после отправки формы браузер оказывается на странице подтверждения
     grep -q "Бронирование оформлено" "$TMP/body" && ok "AutoRent: после брони — переход на подтверждение (PRG)" || bad "AutoRent: нет перехода на подтверждение"
+    grep -q "Аэропорт Шереметьево" "$TMP/body" && ok "AutoRent: в брони сохранён пункт возврата" || bad "AutoRent: нет пункта возврата в брони"
     [ -n "$bcode" ] && get "AutoRent: поиск брони $bcode" "$B/Booking/Lookup?code=$bcode&phone=%2B79990001122" "$bcode"
     get "AutoRent: расчёт показывает, что даты заняты" "$B/Cars/Quote?id=5&start=$S&end=$E" '"available":false'
     post_form "AutoRent: занятые даты не бронируются повторно" "$F" \
-        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.FullName=Другой+Клиент+Тест&Form.Phone=%2B79990003344&Form.Email=other%40example.ru&Form.DriverLicense=7712345679&Form.AcceptTerms=true" "уже забронирован"
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&$BR&Form.FullName=Другой+Клиент+Тест&Form.Phone=%2B79990003344&Form.Email=other%40example.ru&Form.DriverLicense=7712345679&Form.AcceptTerms=true" "уже забронирован"
     post_form "AutoRent: отмена брони клиентом" "$B/Booking/Lookup?code=$bcode&phone=%2B79990001122" \
         "code=$bcode&phone=%2B79990001122" "Отменена" "$B/Booking/Cancel"
     get "AutoRent: после отмены автомобиль снова свободен" "$B/Cars/Quote?id=5&start=$S&end=$E" '"available":true'
     get "AutoRent: SQL-инъекция в поиске безвредна" "$B/Cars?Search=%27%20OR%201%3D1%20--" "Найдено: 0"
+
+    # панель управления: вход по таблице Employees (пароль — хэш PBKDF2)
     rm -f "$TMP/jar"
     code=$(curl -s -o /dev/null -w "%{http_code}" $B/Admin)
     [ "$code" = "302" ] && ok "AutoRent: админка закрыта без входа" || bad "AutoRent: админка без входа — HTTP $code"
     PASS=$(grep -o '"Password": *"[^"]*"' Проект/AutoRent/appsettings.Development.json | sed 's/.*: *"//; s/"$//')
+    post_form "AutoRent: неверный пароль не принимается" $B/Account/Login "Login=admin&Password=wrong-password" "Неверный логин или пароль"
     post_form "AutoRent: вход администратора" $B/Account/Login "Login=admin&Password=$PASS" "Сводка"
     get "AutoRent: админ — бронирования" $B/Admin/Bookings "$bcode"
+    bid=$(curl -s -b "$TMP/jar" "$B/Admin/Bookings?q=$bcode" | grep -o 'BookingDetails/[0-9]*' | head -1 | cut -d/ -f2)
+    get "AutoRent: журнал — отмена записана как действие клиента" "$B/Admin/BookingDetails/$bid" "Отменено клиентом на сайте"
+    did=$(curl -s -b "$TMP/jar" "$B/Admin/Bookings?q=AR-DEMO04" | grep -o 'BookingDetails/[0-9]*' | head -1 | cut -d/ -f2)
+    post_form "AutoRent: недопустимый переход статуса отклонён" "$B/Admin/BookingDetails/$did" \
+        "id=$did&status=Завершена" "недопустим" $B/Admin/SetStatus
+    post_form "AutoRent: смена статуса записана в журнал" "$B/Admin/BookingDetails/$did" \
+        "id=$did&status=Подтверждена&comment=Проверка+журнала" "Проверка журнала" $B/Admin/SetStatus
     post_form "AutoRent: класс с автомобилями не удаляется" $B/Admin/Cars "id=1" "Нельзя удалить класс" $B/Admin/CategoryDelete
+    post_form "AutoRent: марка с автомобилями не удаляется" $B/Admin/Cars "id=10" "Нельзя удалить марку" $B/Admin/BrandDelete
+    post_form "AutoRent: новая марка добавляется" $B/Admin/Cars "name=Geely&country=Китай" "Geely" $B/Admin/BrandAdd
     get "AutoRent: админ — автопарк" $B/Admin/Cars
     get "AutoRent: админ — клиенты" $B/Admin/Clients
     get "AutoRent: админ — форма автомобиля" $B/Admin/CarEdit/5
+    get "AutoRent: админ — обслуживание" $B/Admin/Maintenance "Плановое ТО"
+    post_form "AutoRent: ТО на даты брони не ставится" $B/Admin/Maintenance \
+        "Form.CarId=14&Form.Start=$(plus 7)&Form.End=$(plus 8)&Form.Kind=Ремонт&Form.Comment=" "AR-DEMO04" $B/Admin/MaintenanceAdd
+    post_form "AutoRent: постановка на ТО" $B/Admin/Maintenance \
+        "Form.CarId=5&Form.Start=$S&Form.End=$E&Form.Kind=Шиномонтаж&Form.Comment=Проверка" "поставлен на обслуживание" $B/Admin/MaintenanceAdd
+    get "AutoRent: после постановки на ТО даты заняты" "$B/Cars/Quote?id=5&start=$S&end=$E" '"available":false'
+    get "AutoRent: админ — справочники" $B/Admin/Directories "Аэропорт Внуково"
+    post_form "AutoRent: новое правило скидки" $B/Admin/Directories "minDays=14&percent=15" "Правило скидки сохранено" $B/Admin/DiscountSave
+    get "AutoRent: расчёт учитывает новую скидку" "$B/Cars/Quote?id=1&start=$(plus 40)&end=$(plus 54)" '"discountPercent":15'
+    get "AutoRent: админ — сотрудники" $B/Admin/Employees "admin"
+    post_form "AutoRent: добавление менеджера" $B/Admin/Employees \
+        "Form.FullName=Сидорова+Мария+Петровна&Form.Login=manager1&Form.Role=Менеджер&Form.Password=Manager-2026" "Сидорова Мария" $B/Admin/EmployeeAdd
+    post_form "AutoRent: логин сотрудника уникален" $B/Admin/Employees \
+        "Form.FullName=Другой+Сотрудник&Form.Login=manager1&Form.Role=Менеджер&Form.Password=Manager-2026" "Этот логин уже занят" $B/Admin/EmployeeAdd
+
+    # роль «Менеджер»: нет доступа к сотрудникам и тарифам
+    rm -f "$TMP/jar"
+    post_form "AutoRent: вход менеджера" $B/Account/Login "Login=manager1&Password=Manager-2026" "Сводка"
+    code=$(curl -s -L -b "$TMP/jar" -c "$TMP/jar" -o "$TMP/body" -w "%{http_code}" $B/Admin/Employees)
+    [ "$code" = "403" ] && grep -q "Недостаточно прав" "$TMP/body" && ok "AutoRent: менеджеру закрыт раздел «Сотрудники» (403)" || bad "AutoRent: раздел «Сотрудники» для менеджера — HTTP $code"
+    get "AutoRent: менеджеру доступно обслуживание" $B/Admin/Maintenance "Плановое ТО"
 fi
 stop_all
 

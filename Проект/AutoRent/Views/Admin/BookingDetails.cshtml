@@ -2,14 +2,8 @@
 @{
     ViewData["Title"] = "Бронирование " + Model.Code;
     ViewData["HideFooter"] = true;
-    // допустимые переходы между статусами
-    string[] next = Model.Status switch
-    {
-        "Новая" => new[] { BookingStatus.Confirmed, BookingStatus.Cancelled },
-        "Подтверждена" => new[] { BookingStatus.Issued, BookingStatus.Cancelled },
-        "Выдана" => new[] { BookingStatus.Completed },
-        _ => Array.Empty<string>()
-    };
+    // допустимые переходы между статусами (та же проверка выполняется в BookingRepository.SetStatus)
+    string[] next = BookingStatus.Next(Model.Status);
 }
 <div class="admin">
     <partial name="_AdminSide" />
@@ -30,6 +24,8 @@
                     </div>
                 </div>
                 <table class="spec-table mt-16">
+                    <tr><td>Получение</td><td>@Model.PickupBranch<br /><span class="muted small">@Model.PickupAddress</span></td></tr>
+                    <tr><td>Возврат</td><td>@Model.ReturnBranch<br /><span class="muted small">@Model.ReturnAddress</span></td></tr>
                     <tr><td>Аренда</td><td>@Fmt.Money(Model.BasePrice)</td></tr>
                     <tr><td>Скидка</td><td>@Model.DiscountPercent.ToString("0") %</td></tr>
                     @foreach (var s in Model.Services)
@@ -41,6 +37,23 @@
                     @if (!string.IsNullOrWhiteSpace(Model.Comment))
                     {
                         <tr><td>Комментарий клиента</td><td>@Model.Comment</td></tr>
+                    }
+                </table>
+
+                <h3 class="mt-24">Журнал статусов</h3>
+                <table class="table history">
+                    <tr><th>Когда</th><th>Статус</th><th>Кто</th><th>Комментарий</th></tr>
+                    @foreach (var h in Model.History)
+                    {
+                        <tr>
+                            <td class="nowrap">@h.ChangedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="nowrap">
+                                @if (h.OldStatus != null) { <span class="muted">@h.OldStatus →</span> }
+                                <span class="badge @BookingStatus.CssClass(h.NewStatus)">@h.NewStatus</span>
+                            </td>
+                            <td>@(h.EmployeeId == null ? "Клиент (сайт)" : h.EmployeeName)</td>
+                            <td class="muted small">@h.Comment</td>
+                        </tr>
                     }
                 </table>
             </div>
@@ -57,11 +70,20 @@
                     {
                         <p class="muted mb-0">Бронирование закрыто.</p>
                     }
+                    @if (next.Length > 0)
+                    {
+                        <div class="field">
+                            <label for="statusComment">Комментарий к смене статуса</label>
+                            <input type="text" id="statusComment" maxlength="200" placeholder="Например: клиент подтвердил по телефону" />
+                        </div>
+                    }
                     @foreach (var st in next)
                     {
-                        <form method="post" asp-action="SetStatus" style="margin-bottom:8px">
+                        <form method="post" asp-action="SetStatus" style="margin-bottom:8px"
+                              onsubmit="this.comment.value = document.getElementById('statusComment').value;">
                             <input type="hidden" name="id" value="@Model.Id" />
                             <input type="hidden" name="status" value="@st" />
+                            <input type="hidden" name="comment" value="" />
                             <button class="btn @(st == BookingStatus.Cancelled ? "btn-danger" : "btn-primary") btn-block">@st</button>
                         </form>
                     }

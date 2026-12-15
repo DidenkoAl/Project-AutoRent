@@ -1,0 +1,106 @@
+@model DirectoriesViewModel
+@{
+    ViewData["Title"] = "Справочники";
+    ViewData["HideFooter"] = true;
+    bool isAdmin = User.IsInRole(EmployeeRole.Admin);
+}
+<div class="admin">
+    <partial name="_AdminSide" />
+    <main class="admin-main">
+        <h1>Справочники</h1>
+        @if (!isAdmin)
+        {
+            <p class="muted">Изменять пункты выдачи и скидки может только администратор.</p>
+        }
+        <partial name="_Messages" />
+
+        <h2>Пункты выдачи и возврата</h2>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start">
+            <div class="card" style="overflow-x:auto">
+                <table class="table">
+                    <tr><th>Пункт</th><th>Адрес</th><th>Режим работы</th><th>Статус</th>@if (isAdmin) { <th></th> }</tr>
+                    @foreach (var b in Model.Branches)
+                    {
+                        <tr>
+                            <td><b>@b.Name</b><br /><span class="muted small">@Fmt.Phone(b.Phone)</span></td>
+                            <td>@b.Address</td>
+                            <td class="muted small">@b.WorkHours</td>
+                            <td>@if (b.IsActive) { <span class="badge badge-completed">Работает</span> } else { <span class="badge badge-cancelled">Закрыт</span> }</td>
+                            @if (isAdmin)
+                            {
+                                <td>
+                                    <form method="post" asp-action="BranchToggle" class="inline-form">
+                                        <input type="hidden" name="id" value="@b.Id" />
+                                        <input type="hidden" name="active" value="@((!b.IsActive).ToString().ToLowerInvariant())" />
+                                        <button class="btn btn-outline btn-sm">@(b.IsActive ? "Закрыть" : "Открыть")</button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </table>
+            </div>
+            @if (isAdmin)
+            {
+                <form method="post" asp-action="BranchAdd" class="card card-body">
+                    <h3>Новый пункт</h3>
+                    <div class="field"><label for="Name">Название</label><input type="text" id="Name" name="Name" maxlength="60" /></div>
+                    <div class="field"><label for="Address">Адрес</label><input type="text" id="Address" name="Address" maxlength="150" /></div>
+                    <div class="form-grid">
+                        <div class="field"><label for="Phone">Телефон</label><input type="tel" id="Phone" name="Phone" maxlength="20" /></div>
+                        <div class="field"><label for="WorkHours">Режим работы</label><input type="text" id="WorkHours" name="WorkHours" maxlength="60" /></div>
+                    </div>
+                    <button class="btn btn-primary">Добавить пункт</button>
+                </form>
+            }
+        </div>
+
+        <h2 class="mt-32">Скидки за длительность аренды</h2>
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start">
+            <div class="card">
+                <table class="table">
+                    <tr><th>Срок аренды</th><th>Скидка</th>@if (isAdmin) { <th></th> }</tr>
+                    @foreach (var r in Model.DiscountRules)
+                    {
+                        <tr>
+                            <td>от @Fmt.Days(r.MinDays)</td>
+                            <td><b>@r.Percent.ToString("0.#") %</b></td>
+                            @if (isAdmin)
+                            {
+                                <td>
+                                    <form method="post" asp-action="DiscountDelete" asp-route-id="@r.Id" class="inline-form"
+                                          onsubmit="return confirm('Удалить правило скидки?');">
+                                        <button class="btn btn-danger btn-sm">Удалить</button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </table>
+            </div>
+            @if (isAdmin)
+            {
+                <form method="post" asp-action="DiscountSave" class="card card-body">
+                    <h3>Добавить или изменить</h3>
+                    <div class="form-grid">
+                        <div class="field"><label for="minDays">От, суток</label><input type="number" id="minDays" name="minDays" min="1" max="365" value="14" /></div>
+                        <div class="field"><label for="percent">Скидка, %</label><input type="number" id="percent" name="percent" min="1" max="99" step="0.5" value="15" /></div>
+                    </div>
+                    <button class="btn btn-primary">Сохранить правило</button>
+                    <p class="muted small mb-0 mt-16">Если правило для этого срока уже есть, изменится его процент. Уже оформленные брони не пересчитываются.</p>
+                </form>
+            }
+        </div>
+
+        <h2 class="mt-32">Дополнительные услуги</h2>
+        <div class="card">
+            <table class="table">
+                <tr><th>Услуга</th><th>Описание</th><th class="text-right">Цена</th></tr>
+                @foreach (var s in Model.Services)
+                {
+                    <tr><td><b>@s.Name</b></td><td class="muted small">@s.Description</td><td class="text-right nowrap">@Fmt.Money(s.Price)@(s.IsDaily ? " / сут" : " разово")</td></tr>
+                }
+            </table>
+        </div>
+    </main>
+</div>

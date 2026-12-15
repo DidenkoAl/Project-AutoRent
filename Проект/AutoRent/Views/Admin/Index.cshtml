@@ -13,7 +13,7 @@
         <div class="stats">
             <div class="card stat"><div class="v">@s.BookingsNew</div><div class="k">Новые заявки</div></div>
             <div class="card stat"><div class="v">@s.BookingsActive</div><div class="k">Подтверждено и выдано</div></div>
-            <div class="card stat"><div class="v">@s.CarsBusyToday / @s.CarsTotal</div><div class="k">Автомобилей в аренде сегодня</div></div>
+            <div class="card stat"><div class="v">@s.CarsBusyToday / @s.CarsTotal</div><div class="k">В аренде сегодня@(s.CarsInService > 0 ? $", ещё {s.CarsInService} на обслуживании" : "")</div></div>
             <div class="card stat"><div class="v">@Fmt.Money(s.RevenueMonth)</div><div class="k">Выручка за месяц</div></div>
         </div>
 

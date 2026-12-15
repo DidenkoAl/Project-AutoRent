@@ -23,7 +23,7 @@
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
         <div class="card card-body">
-            <h2>Даты аренды</h2>
+            <h2>Даты и место</h2>
             <div class="form-grid">
                 <div class="field">
                     <label asp-for="Form.Start"></label>
@@ -34,6 +34,26 @@
                     <label asp-for="Form.End"></label>
                     <input asp-for="Form.End" type="date" value="@Fmt.Iso(f.End)" min="@Fmt.Iso(DateTime.Today.AddDays(1))" />
                     <span asp-validation-for="Form.End" class="field-validation-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.PickupBranchId"></label>
+                    <select asp-for="Form.PickupBranchId">
+                        @foreach (var b in Model.Branches)
+                        {
+                            <option value="@b.Id" selected="@(b.Id == f.PickupBranchId)">@b.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Form.PickupBranchId" class="field-validation-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Form.ReturnBranchId"></label>
+                    <select asp-for="Form.ReturnBranchId">
+                        @foreach (var b in Model.Branches)
+                        {
+                            <option value="@b.Id" selected="@(b.Id == f.ReturnBranchId)">@b.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Form.ReturnBranchId" class="field-validation-error"></span>
                 </div>
             </div>
         </div>
