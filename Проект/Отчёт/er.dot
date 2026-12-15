@@ -1,0 +1,117 @@
+digraph ER {
+  graph [rankdir=TB, fontname="Inter", bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.55", newrank=true];
+  node  [shape=plaintext, fontname="Inter", fontsize=16];
+  edge  [fontname="Inter", fontsize=14, color="#475569", arrowhead=crow, arrowtail=tee, dir=both];
+
+  // справочники — синие, люди — зелёные, операции — тёмные, связующие — серые
+  Categories [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#2563EB" colspan="2"><font color="white"><b>Categories</b> (классы)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Name</td><td align="left">UNIQUE</td></tr>
+    <tr><td align="left">Description, SortOrder</td><td align="left"></td></tr></table>>];
+
+  Brands [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#2563EB" colspan="2"><font color="white"><b>Brands</b> (марки)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Name</td><td align="left">UNIQUE NOCASE</td></tr>
+    <tr><td align="left">Country</td><td align="left"></td></tr></table>>];
+
+  Branches [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#2563EB" colspan="2"><font color="white"><b>Branches</b> (пункты выдачи)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Name</td><td align="left">UNIQUE</td></tr>
+    <tr><td align="left">Address, Phone, WorkHours</td><td align="left"></td></tr>
+    <tr><td align="left">IsActive</td><td align="left">0/1</td></tr></table>>];
+
+  Clients [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#16A34A" colspan="2"><font color="white"><b>Clients</b> (клиенты)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">FullName, Email</td><td align="left"></td></tr>
+    <tr><td align="left">Phone</td><td align="left">UNIQUE</td></tr>
+    <tr><td align="left">DriverLicense, CreatedAt</td><td align="left"></td></tr></table>>];
+
+  Employees [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#16A34A" colspan="2"><font color="white"><b>Employees</b> (сотрудники)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Login</td><td align="left">UNIQUE NOCASE</td></tr>
+    <tr><td align="left">FullName</td><td align="left"></td></tr>
+    <tr><td align="left">Role</td><td align="left">CHECK (2 роли)</td></tr>
+    <tr><td align="left">PasswordHash, PasswordSalt</td><td align="left">PBKDF2</td></tr>
+    <tr><td align="left">IsActive, CreatedAt</td><td align="left"></td></tr></table>>];
+
+  Cars [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#0F172A" colspan="2"><font color="white"><b>Cars</b> (автомобили)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left"><i>CategoryId</i></td><td align="left">FK</td></tr>
+    <tr><td align="left"><i>BrandId</i></td><td align="left">FK</td></tr>
+    <tr><td align="left">Model, Year, Seats</td><td align="left">CHECK</td></tr>
+    <tr><td align="left">Transmission, Fuel</td><td align="left"></td></tr>
+    <tr><td align="left">BodyType, Color</td><td align="left"></td></tr>
+    <tr><td align="left">PricePerDay, Deposit</td><td align="left">CHECK &gt; 0</td></tr>
+    <tr><td align="left">Description, IsActive</td><td align="left"></td></tr></table>>];
+
+  ExtraServices [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#2563EB" colspan="2"><font color="white"><b>ExtraServices</b> (услуги)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Name, Description</td><td align="left"></td></tr>
+    <tr><td align="left">Price, IsDaily</td><td align="left"></td></tr></table>>];
+
+  DiscountRules [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#2563EB" colspan="2"><font color="white"><b>DiscountRules</b> (скидки)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">MinDays</td><td align="left">UNIQUE, CHECK</td></tr>
+    <tr><td align="left">Percent</td><td align="left">CHECK 0–100</td></tr></table>>];
+
+  Bookings [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#0F172A" colspan="2"><font color="white"><b>Bookings</b> (бронирования)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">Code</td><td align="left">UNIQUE</td></tr>
+    <tr><td align="left"><i>CarId, ClientId</i></td><td align="left">FK</td></tr>
+    <tr><td align="left"><i>PickupBranchId, ReturnBranchId</i></td><td align="left">FK</td></tr>
+    <tr><td align="left">StartDate, EndDate</td><td align="left">CHECK End &gt; Start</td></tr>
+    <tr><td align="left">Days, BasePrice, DiscountPercent</td><td align="left"></td></tr>
+    <tr><td align="left">ServicesPrice, TotalPrice</td><td align="left"></td></tr>
+    <tr><td align="left">Status, Comment, CreatedAt</td><td align="left"></td></tr></table>>];
+
+  Maintenance [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#0F172A" colspan="2"><font color="white"><b>Maintenance</b> (обслуживание)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left"><i>CarId</i></td><td align="left">FK, CASCADE</td></tr>
+    <tr><td align="left"><i>EmployeeId</i></td><td align="left">FK, NULL</td></tr>
+    <tr><td align="left">StartDate, EndDate</td><td align="left">CHECK End &gt; Start</td></tr>
+    <tr><td align="left">Kind, Comment</td><td align="left"></td></tr></table>>];
+
+  BookingServices [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#64748B" colspan="2"><font color="white"><b>BookingServices</b></font></td></tr>
+    <tr><td align="left"><b><i>BookingId</i></b></td><td align="left">PK, FK, CASCADE</td></tr>
+    <tr><td align="left"><b><i>ServiceId</i></b></td><td align="left">PK, FK</td></tr>
+    <tr><td align="left">Price</td><td align="left">на момент брони</td></tr></table>>];
+
+  BookingStatusHistory [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#94A3B8">
+    <tr><td bgcolor="#64748B" colspan="2"><font color="white"><b>BookingStatusHistory</b> (журнал)</font></td></tr>
+    <tr><td align="left"><b>Id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left"><i>BookingId</i></td><td align="left">FK, CASCADE</td></tr>
+    <tr><td align="left"><i>EmployeeId</i></td><td align="left">FK, NULL = клиент</td></tr>
+    <tr><td align="left">OldStatus, NewStatus</td><td align="left"></td></tr>
+    <tr><td align="left">ChangedAt, Comment</td><td align="left"></td></tr></table>>];
+
+  { rank=same; Categories; Brands; Clients; Branches; }
+  { rank=same; Cars; ExtraServices; DiscountRules; }
+  { rank=same; Bookings; Maintenance; Employees; }
+  { rank=same; BookingServices; BookingStatusHistory; }
+
+  Categories -> Cars [label="1 : N"];
+  Brands -> Cars [label="1 : N"];
+  Cars -> Bookings [label="1 : N"];
+  Cars -> Maintenance [label="1 : N"];
+  Clients -> Bookings [label="1 : N"];
+  Branches -> Bookings [label="получение\n1 : N"];
+  Branches -> Bookings [label="возврат\n1 : N"];
+  Bookings -> BookingServices [label="1 : N"];
+  ExtraServices -> BookingServices [label="1 : N"];
+  Bookings -> BookingStatusHistory [label="1 : N"];
+  Employees -> BookingStatusHistory [label="0..1 : N", style=dashed];
+  Employees -> Maintenance [label="0..1 : N", style=dashed];
+  ExtraServices -> DiscountRules [style=invis];
+  Brands -> Clients [style=invis];
+}
